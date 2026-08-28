@@ -1,0 +1,60 @@
+<view class="page-pad" wx:if="{{verified}}">
+  <!-- 今日使用 -->
+  <view class="tc-hero">
+    <view class="tc-title">⏰ 时间管控</view>
+    <view class="tc-used">{{usedText}}</view>
+    <view class="tc-bar">
+      <view class="tc-bar-in" style="width: {{percent}}%;"></view>
+    </view>
+    <view class="tc-limit">{{limitText}}</view>
+  </view>
+
+  <!-- 设置项 -->
+  <view class="card tc-set">
+    <view class="tc-row">
+      <view class="tc-label">单次时长</view>
+      <picker mode="selector" range="{{sessionPresets}}" range-key="n" value="{{sessionIndex}}" bindchange="onSession">
+        <view class="tc-val">{{sessionPresets[sessionIndex].n}} ▾</view>
+      </picker>
+    </view>
+    <view class="tc-row">
+      <view class="tc-label">每日总时长</view>
+      <picker mode="selector" range="{{dailyPresets}}" range-key="n" value="{{dailyIndex}}" bindchange="onDaily">
+        <view class="tc-val">{{dailyPresets[dailyIndex].n}} ▾</view>
+      </picker>
+    </view>
+    <view class="tc-row">
+      <view class="tc-label">休息提醒</view>
+      <picker mode="selector" range="{{restPresets}}" range-key="n" value="{{restIndex}}" bindchange="onRest">
+        <view class="tc-val">{{restPresets[restIndex].n}} ▾</view>
+      </picker>
+    </view>
+    <view class="tc-row">
+      <view class="tc-label">睡觉时间</view>
+      <picker mode="selector" range="{{bedtimePresets}}" range-key="n" value="{{bedtimeIndex}}" bindchange="onBedtime">
+        <view class="tc-val">{{bedtimePresets[bedtimeIndex].n}} ▾</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 单词闯关模式 -->
+  <view class="card tc-set tc-game">
+    <view class="tc-row">
+      <view class="tc-main">
+        <view class="tc-label">🎮 单词闯关：游戏模式</view>
+        <view class="tc-sub">小狐狸赛道闯关 + 连击得分 + 倒计时；关闭后为安静的学习模式</view>
+      </view>
+      <switch checked="{{gameMode}}" bindchange="onGameMode" color="#FF7043" />
+    </view>
+  </view>
+
+  <view class="card tc-note">
+    <view class="tc-n-title">生效说明</view>
+    <view class="tc-n-item">· 单次时长到达 → 全屏休息页，休息后可继续</view>
+    <view class="tc-n-item">· 每日总时长到达 → 锁定到明天，家长验证可延长 15 分钟</view>
+    <view class="tc-n-item">· 睡觉时间到达 → 锁定到次日，同样支持家长延长</view>
+    <view class="tc-n-item">· 修改设置和延长都需要家长验证（随机加法题）</view>
+  </view>
+
+  <view class="tc-reset" bindtap="onResetToday">清零今日学习时长（家长）</view>
+</view>

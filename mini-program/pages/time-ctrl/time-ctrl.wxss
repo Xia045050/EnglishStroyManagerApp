@@ -1,0 +1,60 @@
+.tc-hero {
+  background: linear-gradient(135deg, #5C6BC0, #7986CB);
+  border-radius: 28rpx;
+  padding: 32rpx 34rpx;
+  color: #fff;
+  box-shadow: 0 12rpx 26rpx rgba(92, 107, 192, 0.3);
+}
+.tc-title { font-size: 34rpx; font-weight: 800; }
+.tc-used { font-size: 24rpx; opacity: 0.92; margin-top: 12rpx; }
+.tc-bar {
+  height: 14rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999rpx;
+  margin-top: 18rpx;
+  overflow: hidden;
+}
+.tc-bar-in {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #FFF176;
+  transition: width 0.3s;
+}
+.tc-limit { font-size: 21rpx; opacity: 0.85; margin-top: 12rpx; }
+
+.tc-set { margin-top: 24rpx; padding: 8rpx 30rpx; }
+.tc-game { margin-top: 22rpx; }
+.tc-game .tc-row { border-bottom: none; }
+.tc-main { flex: 1; margin-right: 20rpx; }
+.tc-sub { font-size: 21rpx; color: #B8A99E; margin-top: 6rpx; }
+.tc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid #FAF5F0;
+}
+.tc-row:last-child { border-bottom: none; }
+.tc-label { font-size: 28rpx; color: #6D4C41; }
+.tc-val {
+  font-size: 26rpx;
+  color: #5C6BC0;
+  background: #E8EAF6;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+.tc-note {
+  margin-top: 24rpx;
+  padding: 26rpx 30rpx;
+}
+.tc-n-title { font-size: 26rpx; font-weight: 700; margin-bottom: 10rpx; }
+.tc-n-item { font-size: 23rpx; color: #8D6E63; padding: 6rpx 0; }
+.tc-reset {
+  margin-top: 30rpx;
+  text-align: center;
+  color: #E53935;
+  font-size: 25rpx;
+  padding-bottom: 20rpx;
+}

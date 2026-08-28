@@ -1,0 +1,316 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 8rpx 24rpx;
+}
+.avatar {
+  width: 92rpx; height: 92rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52rpx;
+  box-shadow: 0 6rpx 16rpx rgba(255, 112, 67, 0.15);
+}
+.hello { margin-left: 20rpx; }
+.hello-name { font-size: 34rpx; font-weight: 700; }
+.role-badge { margin-top: 6rpx; display: inline-block; }
+.bell {
+  margin-left: auto;
+  width: 76rpx; height: 76rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38rpx;
+  box-shadow: 0 6rpx 16rpx rgba(255, 112, 67, 0.12);
+}
+
+/* 今日剩余时长 */
+.time-chip {
+  display: inline-block;
+  margin: 0 0 20rpx 8rpx;
+  background: #E8EAF6;
+  color: #5C6BC0;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+}
+
+/* 更新公告条 */
+.annbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 22rpx 26rpx;
+  margin-bottom: 22rpx;
+  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+}
+.annbar-ico { font-size: 42rpx; margin-right: 18rpx; }
+.annbar-info { flex: 1; overflow: hidden; }
+.annbar-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1565C0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.annbar-sub { font-size: 21rpx; color: #5B8BC9; margin-top: 4rpx; }
+.annbar-close {
+  position: absolute;
+  right: 12rpx; top: 8rpx;
+  width: 40rpx; height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  color: #5B8BC9;
+  font-size: 22rpx;
+}
+
+/* 上新提醒横幅 */
+.notif {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 22rpx 26rpx;
+  margin-bottom: 22rpx;
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+}
+.notif-emoji { font-size: 44rpx; margin-right: 18rpx; }
+.notif-info { flex: 1; overflow: hidden; }
+.notif-title { font-size: 27rpx; font-weight: 700; color: #E65100; }
+.notif-body {
+  font-size: 22rpx;
+  color: #BF6D2B;
+  margin-top: 4rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.notif-go {
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  background: #FF7043;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+}
+.notif-close {
+  position: absolute;
+  right: 12rpx; top: 8rpx;
+  width: 40rpx; height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  color: #BF6D2B;
+  font-size: 22rpx;
+}
+
+/* 每日打卡 */
+.ck-card { margin-top: 24rpx; padding: 28rpx 30rpx 24rpx; }
+.ck-top { display: flex; align-items: center; }
+.ck-flame { font-size: 44rpx; margin-right: 14rpx; }
+.ck-title { font-size: 30rpx; font-weight: 800; }
+.ck-status {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #4CAF50;
+  font-weight: 600;
+}
+.ck-week {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 0 6rpx;
+}
+.ck-day { text-align: center; }
+.ck-dot {
+  width: 52rpx; height: 52rpx;
+  line-height: 52rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #FAF5F0;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.ck-on .ck-dot {
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  box-shadow: 0 6rpx 12rpx rgba(255, 112, 67, 0.3);
+}
+.ck-today .ck-dot { border: 4rpx solid #FFB300; }
+.ck-label { font-size: 20rpx; color: #B8A99E; margin-top: 8rpx; }
+.ck-miles {
+  display: flex;
+  align-items: center;
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid #FAF5F0;
+}
+.ck-mile { text-align: center; margin-right: 26rpx; opacity: 0.45; }
+.ck-mile-on { opacity: 1; }
+.ck-m-badge {
+  width: 64rpx; height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 50%;
+  background: #FFF3E0;
+  font-size: 34rpx;
+}
+.ck-mile-on .ck-m-badge {
+  background: linear-gradient(135deg, #FFD54F, #FFB300);
+  box-shadow: 0 6rpx 14rpx rgba(255, 160, 0, 0.35);
+}
+.ck-m-days { font-size: 18rpx; color: #8D6E63; margin-top: 6rpx; }
+.ck-m-tip { margin-left: auto; font-size: 20rpx; color: #B8A99E; }
+
+/* 打卡奖励弹窗 */
+.rk-mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(62, 39, 35, 0.55);
+  z-index: 997;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rk-card {
+  width: 580rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 50rpx 44rpx 44rpx;
+  text-align: center;
+  animation: rkin 0.35s ease;
+}
+@keyframes rkin {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.rk-party { font-size: 30rpx; letter-spacing: 6rpx; }
+.rk-badge { font-size: 110rpx; margin-top: 10rpx; }
+.rk-name { font-size: 36rpx; font-weight: 800; margin-top: 8rpx; }
+.rk-streak { font-size: 24rpx; color: #8D6E63; margin-top: 12rpx; }
+.rk-reward {
+  margin-top: 26rpx;
+  background: #FFF6D9;
+  color: #B26A00;
+  font-size: 26rpx;
+  font-weight: 700;
+  border-radius: 20rpx;
+  padding: 22rpx;
+}
+.rk-btn {
+  margin-top: 36rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 24rpx rgba(255, 112, 67, 0.35);
+}
+
+/* 今日复习卡 */
+.review-card {
+  display: flex;
+  align-items: center;
+  padding: 34rpx 30rpx;
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  box-shadow: 0 12rpx 28rpx rgba(255, 112, 67, 0.35);
+}
+.review-left { flex: 1; }
+.review-title { color: #fff; font-size: 34rpx; font-weight: 800; }
+.review-sub { color: rgba(255, 255, 255, 0.85); font-size: 22rpx; margin-top: 8rpx; }
+.review-count { text-align: center; margin-right: 24rpx; }
+.review-count .num { color: #FFF176; font-size: 60rpx; font-weight: 800; }
+.review-count .unit { color: #fff; font-size: 22rpx; display: block; }
+.review-go {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+}
+
+/* 快捷入口 */
+.quick {
+  display: flex;
+  margin-top: 24rpx;
+}
+.quick-item + .quick-item { margin-left: 14rpx; }
+.quick-item {
+  flex: 1;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 22rpx 0 18rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 20rpx rgba(255, 112, 67, 0.08);
+}
+.quick-icon {
+  width: 76rpx; height: 76rpx;
+  line-height: 76rpx;
+  margin: 0 auto;
+  border-radius: 26rpx;
+  font-size: 40rpx;
+}
+.qi-1 { background: #FFF0E6; }
+.qi-2 { background: #E8F6E9; }
+.qi-3 { background: #E3F5FF; }
+.qi-4 { background: #FFF6D9; }
+.qi-5 { background: #F3EEFB; }
+.quick-label { font-size: 24rpx; font-weight: 600; margin-top: 12rpx; }
+.quick-sub { font-size: 20rpx; color: #B8A99E; margin-top: 2rpx; }
+
+/* 继续学习 */
+.resume-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 26rpx;
+  margin-bottom: 18rpx;
+}
+.resume-cover {
+  width: 96rpx; height: 96rpx;
+  border-radius: 24rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52rpx;
+  flex-shrink: 0;
+}
+.resume-info { flex: 1; margin-left: 22rpx; overflow: hidden; }
+.resume-title { font-size: 28rpx; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume-pos { font-size: 22rpx; color: #B8A99E; margin-top: 6rpx; }
+.resume-arrow { color: #D7CCC8; font-size: 40rpx; }
+
+/* 推荐绘本横滑 */
+.hscroll { white-space: nowrap; }
+.hbook {
+  display: inline-block;
+  width: 220rpx;
+  margin-right: 20rpx;
+}
+.hbook-cover {
+  position: relative;
+  height: 280rpx;
+  border-radius: 26rpx;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10rpx 22rpx rgba(0, 0, 0, 0.10);
+}
+.hbook-emoji { font-size: 96rpx; }
+.hbook-lock {
+  position: absolute;
+  right: 12rpx; top: 12rpx;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  width: 44rpx; height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  font-size: 22rpx;
+}
+.hbook-title {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hbook-sub { font-size: 20rpx; color: #B8A99E; }

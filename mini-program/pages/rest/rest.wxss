@@ -1,0 +1,40 @@
+.rest {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 70rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #FFF6EC 0%, #FFEBD6 100%);
+}
+.rest-emoji { font-size: 150rpx; }
+.rest-title { font-size: 44rpx; font-weight: 800; margin-top: 30rpx; }
+.rest-desc {
+  font-size: 26rpx;
+  color: #8D6E63;
+  margin-top: 18rpx;
+  text-align: center;
+  line-height: 1.8;
+}
+.rest-btn {
+  margin-top: 70rpx;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  padding: 26rpx 0;
+  box-shadow: 0 12rpx 26rpx rgba(255, 112, 67, 0.35);
+}
+.rest-btn-dim {
+  background: linear-gradient(135deg, #B0BEC5, #90A4AE);
+  box-shadow: 0 12rpx 26rpx rgba(144, 164, 174, 0.35);
+}
+.rest-tip {
+  margin-top: 24rpx;
+  font-size: 23rpx;
+  color: #B8A99E;
+}

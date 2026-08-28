@@ -1,0 +1,24 @@
+<view class="page-pad">
+  <view class="ab-hero">
+    <view class="ab-title">📁 我的熏听专辑</view>
+    <view class="ab-sub">每个专辑可单独设置倍速、单曲循环、顺序循环和随机播放</view>
+  </view>
+
+  <view class="card ab-item" wx:for="{{list}}" wx:key="id">
+    <view class="ab-covers">
+      <text wx:for="{{item.covers}}" wx:for-item="c" wx:key="*this" class="ab-cover">{{c}}</text>
+      <text wx:if="{{!item.covers.length}}" class="ab-cover ab-cover-empty">🎵</text>
+    </view>
+    <view class="ab-info" data-id="{{item.id}}" bindtap="onOpen">
+      <view class="ab-name">{{item.name}}</view>
+      <view class="ab-meta">{{item.count}} 首 · {{item.modeText}} · {{item.speedText}}</view>
+    </view>
+    <view class="ab-play" data-id="{{item.id}}" catchtap="onPlay">▶</view>
+    <view class="ab-del" data-id="{{item.id}}" catchtap="onDelete">🗑</view>
+  </view>
+
+  <view class="ab-empty" wx:if="{{!list.length}}">还没有专辑，点下面按钮创建一个吧</view>
+
+  <view class="btn-primary ab-create" bindtap="onCreate">＋ 新建专辑</view>
+  <view class="ab-tip">提示：在熏听列表长按音频、或播放页点「收藏」，都可以加入专辑</view>
+</view>

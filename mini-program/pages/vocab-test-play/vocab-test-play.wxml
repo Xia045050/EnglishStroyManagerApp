@@ -1,0 +1,79 @@
+<view class="vt">
+  <!-- 答题中 -->
+  <block wx:if="{{!finished}}">
+    <view class="vt-top">
+      <view class="vt-exit" bindtap="onExit">✕</view>
+      <view class="vt-name">{{typeLabel}}</view>
+      <view class="vt-lv" wx:if="{{mode === 'size'}}">L{{level}}</view>
+    </view>
+    <view class="vt-prog">{{progressText}}</view>
+    <view class="vt-bar">
+      <view class="vt-bar-in" style="width: {{percent}}%;"></view>
+    </view>
+
+    <view class="vt-q">
+      <!-- 看词选义 -->
+      <block wx:if="{{q.type === 'sel'}}">
+        <view class="vt-word" bindtap="onSpeakWord">{{q.word.en}} <text class="vt-speaker">🔊</text></view>
+        <view class="vt-ph">{{q.word.ph}}</view>
+      </block>
+      <!-- 听音辨词 -->
+      <block wx:else>
+        <view class="vt-dot" bindtap="onReplay">🔊</view>
+        <view class="vt-tip">听一听，是哪个单词？</view>
+      </block>
+
+      <view class="vt-opts">
+        <view
+          class="vt-opt {{selected === index ? (feedback === 'ok' ? 'vt-ok' : 'vt-bad') : ''}} {{feedback === 'bad' && index === correctIdx ? 'vt-reveal' : ''}}"
+          wx:for="{{q.options}}"
+          wx:key="index"
+          data-i="{{index}}"
+          bindtap="onSelect"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="vt-fb vt-fb-ok" wx:if="{{feedback === 'ok'}}">✅ 答对啦！</view>
+    <view class="vt-fb vt-fb-bad" wx:if="{{feedback === 'bad'}}">❌ 正确答案：{{q.answer}}</view>
+  </block>
+
+  <!-- 报告：阶段成果 -->
+  <view class="vt-report" wx:elif="{{mode === 'stage'}}">
+    <view class="vt-r-title">📊 阶段成果报告</view>
+    <view class="vt-r-big">{{score}}<text class="vt-r-unit">%</text></view>
+    <view class="vt-r-sub">单词掌握率 · 答对 {{correct}} / {{total}} 题</view>
+    <view class="vt-r-comment">{{comment}}</view>
+
+    <block wx:if="{{wrongWords.length}}">
+      <view class="vt-r-sec">本次答错的单词</view>
+      <view class="vt-chips">
+        <view class="vt-chip" wx:for="{{wrongWords}}" wx:key="en">
+          <text class="vt-chip-en">{{item.en}}</text>
+          <text class="vt-chip-zh">{{item.zh}}</text>
+        </view>
+      </view>
+      <view class="vt-act {{wrongAdded ? 'vt-act-done' : ''}}" bindtap="onAddWrong">
+        {{wrongAdded ? '✓ 已加入复习计划' : '🧠 错词加入复习计划'}}
+      </view>
+    </block>
+
+    <view class="vt-r-btns">
+      <view class="btn-ghost vt-r-btn" bindtap="onRetry">再测一次</view>
+      <view class="btn-primary vt-r-btn" bindtap="onDone">完成</view>
+    </view>
+  </view>
+
+  <!-- 报告：词汇量 -->
+  <view class="vt-report" wx:else>
+    <view class="vt-r-title">📏 词汇量测评报告</view>
+    <view class="vt-r-big">≈ {{score}}<text class="vt-r-unit"> 词</text></view>
+    <view class="vt-r-sub">预估总词汇量 · 通过 L{{reached}} 级测试</view>
+    <view class="vt-r-comment">{{comment}}</view>
+    <view class="vt-r-diff">{{diffText}}</view>
+    <view class="vt-r-btns">
+      <view class="btn-ghost vt-r-btn" bindtap="onRetry">再测一次</view>
+      <view class="btn-primary vt-r-btn" bindtap="onDone">完成</view>
+    </view>
+  </view>
+</view>

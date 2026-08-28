@@ -1,0 +1,15 @@
+<view class="rest">
+  <view class="rest-emoji">{{emoji}}</view>
+  <view class="rest-title">{{title}}</view>
+  <view class="rest-desc">{{desc}}</view>
+
+  <block wx:if="{{reason === 'session'}}">
+    <view class="rest-btn" bindtap="onRestDone">😌 我休息好了，继续学习</view>
+    <view class="rest-tip">建议让眼睛休息 15 分钟再看哦</view>
+  </block>
+
+  <block wx:else>
+    <view class="rest-btn rest-btn-dim" bindtap="onParentExtend">👨‍👩‍👧 家长验证 · 延长 15 分钟</view>
+    <view class="rest-tip">{{reason === 'bedtime' ? '该睡觉啦，明天再见 🌙' : '也可以明天再来，休息日更快乐'}}</view>
+  </block>
+</view>

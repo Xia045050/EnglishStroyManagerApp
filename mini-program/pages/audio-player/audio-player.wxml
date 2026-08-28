@@ -1,0 +1,85 @@
+<view class="ap" wx:if="{{audio}}">
+  <view class="ap-hero" style="background: {{audio.color}};">
+    <view class="ap-disc {{playing ? 'spin' : ''}}">{{audio.emoji}}</view>
+    <view class="ap-title">{{audio.title}}</view>
+    <view class="ap-cat">{{albumName ? albumName + ' · ' : ''}}{{audio.category}} · 沉浸熏听</view>
+  </view>
+
+  <view class="ap-body">
+    <!-- 进度条 -->
+    <slider
+      class="ap-slider"
+      min="0"
+      max="{{duration || 1}}"
+      value="{{cur}}"
+      activeColor="#FF7043"
+      backgroundColor="#F5EDE6"
+      block-size="20"
+      bindchange="onSeek"
+    />
+    <view class="ap-time">
+      <text>{{curText}}</text>
+      <text>{{durText}}</text>
+    </view>
+
+    <!-- 主控制 -->
+    <view class="ap-ctrl">
+      <view class="ap-side" bindtap="onLoop">
+        <view class="ap-ico">🔁</view>
+        <view class="ap-side-label">{{modeText}}</view>
+      </view>
+      <view class="ap-play" bindtap="onToggle">{{playing ? '⏸' : '▶'}}</view>
+      <view class="ap-side" bindtap="onNext">
+        <view class="ap-ico">⏭</view>
+        <view class="ap-side-label">下一首</view>
+      </view>
+    </view>
+    <view class="ap-next" wx:if="{{nextTitle && !loop}}">接下来：{{nextTitle}}</view>
+
+    <!-- 设置 -->
+    <view class="card ap-set">
+      <view class="ap-row">
+        <text class="ap-label">倍速</text>
+        <picker mode="selector" range="{{speeds}}" value="{{speedIndex}}" bindchange="onSpeed">
+          <view class="ap-val">{{speeds[speedIndex]}} ▾</view>
+        </picker>
+      </view>
+      <view class="ap-row">
+        <text class="ap-label">定时关闭</text>
+        <picker mode="selector" range="{{timers}}" value="{{timerIndex}}" bindchange="onTimer">
+          <view class="ap-val">{{timers[timerIndex]}} ▾</view>
+        </picker>
+      </view>
+      <view class="ap-row" bindtap="openPicker">
+        <text class="ap-label">收藏到专辑</text>
+        <view class="ap-val {{fav ? 'ap-fav' : ''}}">{{fav ? '♥ 已收藏' : '♡ 选择专辑'}}</view>
+      </view>
+    </view>
+
+    <view class="ap-tip">🎧 返回或退出小程序后仍会继续播放，适合睡前、乘车磨耳朵</view>
+  </view>
+</view>
+
+<!-- 收藏到专辑弹窗 -->
+<view class="ap-mask" wx:if="{{showPicker}}" bindtap="onPickerClose">
+  <view class="ap-picker" catchtap="noop">
+    <view class="ap-p-title">收藏「{{audio.title}}」到</view>
+    <scroll-view scroll-y class="ap-p-list">
+      <view
+        class="ap-p-row {{item.in ? 'ap-p-row-on' : ''}}"
+        wx:for="{{pickerRows}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onPickerToggle"
+      >
+        <text class="ap-p-name">{{item.name}}</text>
+        <text class="ap-p-count" wx:if="{{item.count >= 0}}">{{item.count}} 首</text>
+        <text class="ap-p-check">{{item.in ? '✓' : ''}}</text>
+      </view>
+      <view class="ap-p-row ap-p-new" bindtap="onPickerCreate">＋ 新建专辑</view>
+    </scroll-view>
+    <view class="ap-p-done" bindtap="onPickerClose">完成</view>
+  </view>
+</view>
+
+<paywall-modal show="{{paywallShow}}" feature="该熏听音频" bind:close="onClosePaywall" />

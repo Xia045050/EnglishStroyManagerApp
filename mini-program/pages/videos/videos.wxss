@@ -1,0 +1,73 @@
+.tabs {
+  white-space: nowrap;
+  margin-bottom: 24rpx;
+}
+.tab {
+  display: inline-block;
+  padding: 12rpx 32rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  color: #8D6E63;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.tab-on {
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  color: #fff;
+  box-shadow: 0 6rpx 16rpx rgba(255, 112, 67, 0.3);
+}
+
+.vlist { display: flex; flex-direction: column; }
+.vlist .vcard { margin-bottom: 22rpx; }
+.vcard { display: flex; padding: 24rpx; }
+.vcover {
+  position: relative;
+  width: 220rpx; height: 150rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.vemoji { font-size: 68rpx; }
+.vdur {
+  position: absolute;
+  right: 10rpx; bottom: 10rpx;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+}
+.vlock {
+  position: absolute;
+  left: 10rpx; top: 10rpx;
+  width: 44rpx; height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  font-size: 22rpx;
+}
+.vplay {
+  position: absolute;
+  width: 60rpx; height: 60rpx;
+  line-height: 56rpx;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  color: #FF7043;
+  font-size: 26rpx;
+  padding-left: 6rpx;
+}
+.vinfo { flex: 1; margin-left: 24rpx; overflow: hidden; }
+.vtitle { font-size: 29rpx; font-weight: 700; }
+.vsub {
+  font-size: 24rpx;
+  color: #8D6E63;
+  margin-top: 6rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vrow { margin-top: 14rpx; display: flex; }
+.vrow .tag { margin-right: 12rpx; }

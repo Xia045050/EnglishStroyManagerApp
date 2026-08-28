@@ -1,0 +1,86 @@
+<view class="page-pad">
+  <!-- 用户卡 -->
+  <view class="user-card">
+    <view class="u-avatar">{{user.avatar}}</view>
+    <view class="u-info">
+      <view class="u-name">{{user.nickname}}</view>
+      <view class="u-row">
+        <view class="role-badge role-{{user.role}}">{{roleText}}</view>
+        <text class="u-valid">{{validText}}</text>
+      </view>
+    </view>
+    <view class="u-crown" bindtap="goSubscription">👑</view>
+  </view>
+
+  <!-- 权益概览 -->
+  <view class="card benefit">
+    <view class="b-item">
+      <view class="b-num">{{favCount}}</view>
+      <view class="b-label">收藏</view>
+    </view>
+    <view class="b-line"></view>
+    <view class="b-item">
+      <view class="b-num">{{wordCount}}</view>
+      <view class="b-label">单词卡</view>
+    </view>
+    <view class="b-line"></view>
+    <view class="b-item">
+      <view class="b-num">{{dueCount}}</view>
+      <view class="b-label">待复习</view>
+    </view>
+    <view class="b-line"></view>
+    <view class="b-item">
+      <view class="b-num">{{fullAccess ? '✓' : '✗'}}</view>
+      <view class="b-label">下载权限</view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="card menu">
+    <view class="m-item" bindtap="goFavorites">
+      <text class="m-icon">🃏</text><text class="m-label">收藏与卡片夹</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="goReview">
+      <text class="m-icon">🧠</text><text class="m-label">每日复习（遗忘曲线）</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="goChallenge">
+      <text class="m-icon">🎮</text><text class="m-label">单词闯关</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="goVocabTest">
+      <text class="m-icon">📊</text><text class="m-label">词汇测试 · 阶段成果</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="onReminder">
+      <text class="m-icon">🔔</text><text class="m-label">开启每日复习提醒</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="onNewRemind">
+      <text class="m-icon">📣</text><text class="m-label">新内容上线提醒</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="goSubscription">
+      <text class="m-icon">👑</text><text class="m-label">订阅管理</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="goInvite">
+      <text class="m-icon">🎁</text><text class="m-label">邀请好友 · 得抵用券</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" bindtap="goTimeCtrl">
+      <text class="m-icon">⏰</text><text class="m-label">家长设置 · 时间与闯关</text><text class="m-arrow">›</text>
+    </view>
+    <view class="m-item" wx:if="{{isAdmin}}" bindtap="goAdmin">
+      <text class="m-icon">🛠️</text><text class="m-label">管理后台</text><text class="m-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 演示工具（正式版移除） -->
+  <view class="section-title">演示工具（正式版移除）</view>
+  <view class="card demo">
+    <view class="d-row">
+      <text class="d-label">切换角色体验权限</text>
+      <picker mode="selector" range="{{roles}}" range-key="label" value="{{roleIndex}}" bindchange="onRoleChange">
+        <view class="d-picker">{{roles[roleIndex].label}} ▾</view>
+      </picker>
+    </view>
+    <view class="d-row" bindtap="onClearCache">
+      <text class="d-label">重置本地演示数据</text>
+      <text class="d-picker">清空 ›</text>
+    </view>
+  </view>
+</view>

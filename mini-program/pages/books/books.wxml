@@ -1,0 +1,42 @@
+<view class="page-pad">
+  <!-- BL 分级筛选 -->
+  <view class="bl-head">
+    <text class="bl-head-label">📚 按 BL 分级筛选</text>
+    <text class="bl-head-tip">BL = Book Level，数值越小越简单</text>
+  </view>
+  <scroll-view scroll-x class="bltabs" enhanced show-scrollbar="{{false}}">
+    <view
+      class="bltab {{current === index ? 'bltab-on' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="index"
+      data-i="{{index}}"
+      bindtap="onFilter"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="grid" wx:if="{{list.length}}">
+    <view class="card bcard" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onTap">
+      <view class="bcover" style="background: {{item.color}};">
+        <text class="bemoji">{{item.emoji}}</text>
+        <view class="blevel">BL {{item.bl}}</view>
+        <view class="block-mask" wx:if="{{!item.canPlay}}">
+          <view class="block-ico">🔒</view>
+          <view class="block-txt">会员专享</view>
+        </view>
+      </view>
+      <view class="bbody">
+        <view class="btitle">{{item.title}}</view>
+        <view class="bsub">{{item.titleZh}}</view>
+        <view class="bmeta">
+          <text class="tag-blue tag">L{{item.level}}</text>
+          <text class="tag-blue tag">{{item.sentenceCount}} 句</text>
+          <text class="tag tag-green" wx:if="{{item.free}}">免费</text>
+        </view>
+        <view class="bmodes">🎧 听读 · 🎤 跟读 · 📖 点词释义</view>
+      </view>
+    </view>
+  </view>
+  <view class="bl-empty" wx:else>这个 BL 等级下还没有绘本，换个等级看看吧～</view>
+</view>
+
+<paywall-modal show="{{paywallShow}}" feature="该绘本" bind:close="onClosePaywall" />

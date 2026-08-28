@@ -1,0 +1,155 @@
+<view class="reader" wx:if="{{book}}">
+  <!-- 顶部书卡 -->
+  <view class="book-head">
+    <view class="bh-cover" style="background: {{book.color}};">{{book.emoji}}</view>
+    <view class="bh-info">
+      <view class="bh-title">{{book.title}}</view>
+      <view class="bh-sub">{{book.titleZh}}</view>
+      <view class="bh-row">
+        <text class="tag tag-gold">L{{book.level}}</text>
+        <text class="tag tag-gold" wx:if="{{book.bl}}">BL {{book.bl}}</text>
+        <text class="tag">{{sentences.length}} 句</text>
+        <view class="bh-view" bindtap="onToggleView">{{pageMode ? '☰ 滚动' : '📄 翻页'}}</view>
+        <view class="bh-pdf" bindtap="onPdf">⬇️ PDF</view>
+        <view class="bh-fav {{fav ? 'bh-fav-on' : ''}}" bindtap="onFav">{{fav ? '♥' : '♡'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模式切换 -->
+  <view class="modes">
+    <view
+      class="mode {{mode === item.key ? 'mode-on' : ''}}"
+      wx:for="{{modes}}"
+      wx:key="key"
+      data-mode="{{item.key}}"
+      bindtap="onMode"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 正文：滚动模式 -->
+  <scroll-view wx:if="{{!locked && !pageMode}}" scroll-y class="body" scroll-into-view="sent{{cur}}" scroll-with-animation>
+    <view
+      wx:for="{{sentences}}"
+      wx:key="index"
+      id="sent{{index}}"
+      class="sent {{cur === index ? 'sent-on' : ''}} {{mode === 'listen' ? 'sent-tap' : ''}}"
+      data-i="{{index}}"
+      bindtap="onSentenceTap"
+    >
+      <view class="sent-no">{{index + 1}}</view>
+      <view class="sent-main">
+        <view class="sent-en">
+          <text
+            wx:for="{{item.tokens}}"
+            wx:for-item="tok"
+            wx:for-index="ti"
+            wx:key="ti"
+            class="tok {{tok.cls}}"
+            data-w="{{tok.w}}"
+            data-isword="{{tok.isWord}}"
+            catchtap="onWordTap"
+          >{{tok.t}} </text>
+        </view>
+        <view class="sent-zh">{{item.zh}}</view>
+        <view class="sent-tools">
+          <text class="s-speak" catchtap="onSentenceSpeak" data-i="{{index}}">🔊 听这句</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 跟读提示 -->
+    <view class="follow-msg" wx:if="{{mode === 'follow' && followMsg}}">
+      <view class="fm-txt">{{followMsg}}</view>
+      <view class="fm-btn" wx:if="{{followDoneBtn}}" bindtap="onMarkPracticed">读得棒 ✓</view>
+    </view>
+
+    <!-- 本书单词 -->
+    <view class="words-sec">
+      <view class="section-title">本书单词（点击卡片收进卡片夹）</view>
+      <view class="chips">
+        <view class="chip" wx:for="{{words}}" wx:key="en" data-en="{{item.en}}" bindtap="onWordChip">
+          <text class="chip-en">{{item.en}}</text>
+          <text class="chip-zh">{{item.zh}}</text>
+        </view>
+      </view>
+      <view class="enroll" bindtap="onEnrollAll">🧠 全部加入遗忘曲线复习</view>
+    </view>
+    <view class="body-end"></view>
+  </scroll-view>
+
+  <!-- 正文：一页一页翻页模式 -->
+  <view class="pmode" wx:if="{{!locked && pageMode}}">
+    <view
+      class="pm-card"
+      bindtouchstart="onTouchStart"
+      bindtouchend="onTouchEnd"
+    >
+      <view class="pm-no">{{cur + 1}}</view>
+      <view class="pm-en">
+        <text
+          wx:for="{{sentences[cur].tokens}}"
+          wx:for-item="tok"
+          wx:for-index="ti"
+          wx:key="ti"
+          class="tok {{tok.cls}}"
+          data-w="{{tok.w}}"
+          data-isword="{{tok.isWord}}"
+          catchtap="onWordTap"
+        >{{tok.t}} </text>
+      </view>
+      <view class="pm-zh">{{sentences[cur].zh}}</view>
+      <view class="pm-speak" catchtap="onSentenceSpeak" data-i="{{cur}}">🔊 听这句</view>
+      <view class="pm-swipe-tip">← 左右滑动翻页 →</view>
+    </view>
+    <view class="pm-foot">
+      <view class="pm-nav {{cur === 0 ? 'pm-dis' : ''}}" bindtap="onPrev">‹</view>
+      <view class="pm-ind">{{cur + 1}} / {{sentences.length}}</view>
+      <view class="pm-nav {{cur === sentences.length - 1 ? 'pm-dis' : ''}}" bindtap="onNext">›</view>
+    </view>
+    <view class="pm-words-btn" bindtap="onToggleWords">📖 本书单词</view>
+  </view>
+
+  <!-- 翻页模式：单词表面板 -->
+  <view class="pm-words-mask" wx:if="{{showWordsPanel}}" bindtap="onToggleWords">
+    <view class="pm-words" catchtap="noop">
+      <view class="pm-w-title">本书单词（点击收进卡片夹）</view>
+      <view class="chips">
+        <view class="chip" wx:for="{{words}}" wx:key="en" data-en="{{item.en}}" bindtap="onWordChip">
+          <text class="chip-en">{{item.en}}</text>
+          <text class="chip-zh">{{item.zh}}</text>
+        </view>
+      </view>
+      <view class="enroll" bindtap="onEnrollAll">🧠 全部加入遗忘曲线复习</view>
+    </view>
+  </view>
+
+  <!-- 锁定占位 -->
+  <view class="locked-box" wx:if="{{locked}}">
+    <view class="locked-emoji">🔒</view>
+    <view class="locked-txt">这本绘本是会员专享</view>
+    <view class="locked-btn" bindtap="goSubscription">查看订阅方案</view>
+  </view>
+
+  <!-- 底部工具条 -->
+  <view class="toolbar" wx:if="{{!locked}}">
+    <view class="tb-item" bindtap="onPdf">⬇️<text class="tb-label">PDF</text></view>
+    <view class="tb-item {{cur === 0 ? 'tb-dis' : ''}}" bindtap="onPrev">⬅️<text class="tb-label">上一句</text></view>
+
+    <block wx:if="{{mode === 'listen'}}">
+      <view class="tb-play" bindtap="onPlayPause">{{playing ? '⏸' : '▶'}}</view>
+    </block>
+    <block wx:elif="{{mode === 'follow'}}">
+      <view class="tb-play tb-rec {{recording ? 'tb-rec-on' : ''}}" bindtap="onRecordToggle">{{recording ? '⏹' : '🎤'}}</view>
+    </block>
+    <block wx:else>
+      <view class="tb-play tb-read">{{cur + 1}} / {{sentences.length}}</view>
+    </block>
+
+    <view class="tb-item {{cur === sentences.length - 1 ? 'tb-dis' : ''}}" bindtap="onNext">➡️<text class="tb-label">下一句</text></view>
+    <view class="tb-item" bindtap="onEnrollAll">🧠<text class="tb-label">加复习</text></view>
+  </view>
+</view>
+
+<word-popup word="{{popupWord}}" bind:close="onClosePopup" />
+<paywall-modal show="{{paywallShow}}" feature="{{paywallFeature}}" bind:close="onClosePaywall" />

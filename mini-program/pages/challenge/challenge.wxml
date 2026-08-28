@@ -1,0 +1,35 @@
+<view class="page-pad">
+  <view class="ch-hero">
+    <view class="ch-title">🎮 单词大闯关</view>
+    <view class="ch-sub">三档难度自由选择：🟢 看图 · 🔵 图词音 · 🔴 听音+拼写</view>
+    <view class="ch-sub">当前模式：{{gameMode ? '🎮 游戏模式（赛道+连击+倒计时）' : '📖 学习模式（安静答题）'}} · 家长可在设置中切换</view>
+    <view class="ch-sub">星级记录成绩，通关的单词自动加入每日复习计划</view>
+    <view class="ch-test" bindtap="goStageTest">📊 阶段测验 · 检验学习成果</view>
+  </view>
+
+  <view class="tier-sec" wx:for="{{tiers}}" wx:for-item="t" wx:key="name">
+    <view class="tier-head">
+      <view class="tier-chip" style="background: {{t.bg}}; color: {{t.color}};">{{t.emoji}} {{t.name}}</view>
+      <view class="tier-desc">{{t.desc}} · 自由选择</view>
+    </view>
+    <view class="lv-grid">
+      <view
+        class="card lv"
+        wx:for="{{t.levels}}"
+        wx:for-item="lv"
+        wx:key="no"
+        data-idx="{{lv.index}}"
+        bindtap="onTap"
+      >
+        <view class="lv-no">{{lv.no}}</view>
+        <view class="lv-stars">
+          <text class="star {{lv.stars >= 1 ? 'star-on' : ''}}">★</text>
+          <text class="star {{lv.stars >= 2 ? 'star-on' : ''}}">★</text>
+          <text class="star {{lv.stars >= 3 ? 'star-on' : ''}}">★</text>
+        </view>
+        <view class="lv-info">{{lv.wordCount}} 个单词</view>
+        <view class="lv-done" wx:if="{{lv.done}}">✓</view>
+      </view>
+    </view>
+  </view>
+</view>

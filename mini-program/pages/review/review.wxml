@@ -1,0 +1,42 @@
+<view class="page-pad">
+  <!-- 复习中 -->
+  <block wx:if="{{!finished && cur}}">
+    <view class="rv-head">
+      <view class="rv-count">第 {{qi + 1}} / {{total}} 个</view>
+      <view class="rv-total">词库共 {{reviewTotal}} 词</view>
+    </view>
+    <view class="rv-bar">
+      <view class="rv-bar-in" style="width: {{(qi / total) * 100}}%;"></view>
+    </view>
+
+    <!-- 单词卡 -->
+    <view class="fcard {{flipped ? 'fcard-flip' : ''}}" bindtap="onFlip">
+      <view class="fcard-en">{{cur.en}}</view>
+      <view class="fcard-ph" wx:if="{{cur.ph}}">{{cur.ph}}</view>
+      <block wx:if="{{flipped}}">
+        <view class="fcard-zh">{{cur.zh}}</view>
+        <view class="fcard-stage">{{stageDesc}}</view>
+      </block>
+      <view class="fcard-tip" wx:else>点击卡片查看释义</view>
+    </view>
+
+    <!-- 评分 -->
+    <view class="grades {{flipped ? '' : 'grades-hide'}}">
+      <view class="grade g-forgot" data-g="forgot" bindtap="onGrade">😵 忘记</view>
+      <view class="grade g-fuzzy" data-g="fuzzy" bindtap="onGrade">🤔 模糊</view>
+      <view class="grade g-good" data-g="good" bindtap="onGrade">😄 认识</view>
+    </view>
+    <view class="rv-hint">「忘记」明天再见，「认识」按遗忘曲线进入下一阶段</view>
+  </block>
+
+  <!-- 完成/无任务 -->
+  <view class="rv-done" wx:else>
+    <view class="rv-done-emoji">🎉</view>
+    <view class="rv-done-title">{{total ? '今日复习完成！' : '今天没有待复习的单词'}}</view>
+    <view class="rv-done-sub">新学的单词会在第 1、2、4、7、15、30 天安排复习</view>
+    <view class="btn-ghost rv-act" bindtap="goChallenge">🎮 去闯关学新单词</view>
+    <view class="btn-ghost rv-act" bindtap="goBooks">📖 去读绘本</view>
+  </view>
+
+  <view class="rv-remind" bindtap="onRemind">🔔 开启每日复习提醒</view>
+</view>

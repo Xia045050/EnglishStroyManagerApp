@@ -1,0 +1,13 @@
+<view class="wp-mask" wx:if="{{word}}" bindtap="onClose">
+  <view class="wp-card" catchtap="stop">
+    <view class="wp-close" bindtap="onClose">✕</view>
+    <view class="wp-emoji">📖</view>
+    <view class="wp-en">{{word.en}}</view>
+    <view class="wp-ph" wx:if="{{word.ph}}">{{word.ph}}</view>
+    <view class="wp-zh">{{word.zh}}</view>
+    <view class="wp-btns">
+      <view class="wp-btn wp-btn-speak" bindtap="onSpeak">🔊 发音</view>
+      <view class="wp-btn wp-btn-add" bindtap="onAddCard">＋ 加入卡片夹</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,66 @@
+<view class="page-pad">
+  <view class="sub-hero">
+    <view class="sh-crown">👑</view>
+    <view class="sh-title">卡通英语 · 会员</view>
+    <view class="sh-sub">解锁全部动画、熏听、绘本与下载权限</view>
+    <view class="sh-cur">当前身份：{{roleText}} · {{validText}}</view>
+  </view>
+
+  <!-- 套餐 -->
+  <view
+    class="card plan {{selected === item.id ? 'plan-on' : ''}}"
+    wx:for="{{plans}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="onSelect"
+  >
+    <view class="plan-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+    <view class="plan-name">{{item.name}}</view>
+    <view class="plan-price">{{item.price}}<text class="plan-unit">{{item.unit}}</text></view>
+    <view class="plan-desc">{{item.desc}}</view>
+    <view class="plan-check">{{selected === item.id ? '✓' : ''}}</view>
+  </view>
+
+  <view class="btn-primary pay" bindtap="onPay">
+    {{selectedVoucherId ? '立即开通 · 将抵扣抵用券' : '立即开通'}}
+  </view>
+
+  <!-- 我的抵用券 -->
+  <view class="card vch" bindtap="onPickVoucher">
+    <view class="vch-ico">🎫</view>
+    <view class="vch-info">
+      <view class="vch-title">我的抵用券（{{vouchers.length}} 张可用）</view>
+      <view class="vch-sub">{{selectedVoucherId ? '已选择抵用券，支付时自动抵扣' : '好友充值后获得 · 点此选择/查看'}}</view>
+    </view>
+    <view class="vch-arrow">›</view>
+  </view>
+
+  <!-- 邀请有礼 -->
+  <view class="card vch inv-b" bindtap="goInvite">
+    <view class="vch-ico">🎁</view>
+    <view class="vch-info">
+      <view class="vch-title">邀请好友充值，你得抵用券</view>
+      <view class="vch-sub">好友先得 3 天体验卡，分享就能赚</view>
+    </view>
+    <view class="vch-arrow">›</view>
+  </view>
+
+  <view class="pay-note">· 支付功能开发中，正式版接入微信支付 ·</view>
+
+  <!-- 权益对比 -->
+  <view class="section-title">会员权益对比</view>
+  <view class="card table">
+    <view class="tr tr-head">
+      <view class="td td-label">权益</view>
+      <view class="td">试用</view>
+      <view class="td">月订阅</view>
+      <view class="td">永久</view>
+    </view>
+    <view class="tr" wx:for="{{matrix}}" wx:key="label">
+      <view class="td td-label">{{item.label}}</view>
+      <view class="td {{item.trial === '✓' ? 'td-ok' : item.trial === '✗' ? 'td-no' : ''}}">{{item.trial}}</view>
+      <view class="td {{item.monthly === '✓' ? 'td-ok' : item.monthly === '✗' ? 'td-no' : ''}}">{{item.monthly}}</view>
+      <view class="td {{item.lifetime === '✓' ? 'td-ok' : item.lifetime === '✗' ? 'td-no' : ''}}">{{item.lifetime}}</view>
+    </view>
+  </view>
+</view>

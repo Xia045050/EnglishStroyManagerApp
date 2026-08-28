@@ -1,0 +1,137 @@
+<view class="page-pad">
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="avatar">{{user.avatar}}</view>
+    <view class="hello">
+      <view class="hello-name">{{user.nickname}}</view>
+      <view class="role-badge role-{{user.role}}">{{roleText}}</view>
+    </view>
+    <view class="bell" bindtap="onEnableReminder">🔔</view>
+  </view>
+
+  <!-- 今日剩余时长 -->
+  <view class="time-chip" wx:if="{{timeText}}">{{timeText}}</view>
+
+  <!-- 更新公告 -->
+  <view class="card annbar" wx:if="{{ann}}" bindtap="onAnnView">
+    <text class="annbar-ico">📢</text>
+    <view class="annbar-info">
+      <view class="annbar-title">{{ann.title}}</view>
+      <view class="annbar-sub">更新公告 · {{ann.date}} · 点击查看</view>
+    </view>
+    <view class="annbar-close" catchtap="onAnnClose">✕</view>
+  </view>
+
+  <!-- 上新提醒（订阅用户） -->
+  <view class="card notif" wx:if="{{notif}}">
+    <view class="notif-emoji">🎉</view>
+    <view class="notif-info">
+      <view class="notif-title">{{notif.title}}</view>
+      <view class="notif-body">{{notif.body}}</view>
+    </view>
+    <view class="notif-go" catchtap="onNotifGo">去学习 ›</view>
+    <view class="notif-close" catchtap="onNotifClose">✕</view>
+  </view>
+
+  <!-- 今日复习（遗忘曲线） -->
+  <view class="card review-card" bindtap="goReview">
+    <view class="review-left">
+      <view class="review-title">今日单词复习</view>
+      <view class="review-sub">艾宾浩斯遗忘曲线 · 已学 {{reviewTotal}} 词</view>
+    </view>
+    <view class="review-count">
+      <text class="num">{{dueCount}}</text>
+      <text class="unit">个待复习</text>
+    </view>
+    <view class="review-go">去复习 ›</view>
+  </view>
+
+  <!-- 每日打卡 -->
+  <view class="card ck-card">
+    <view class="ck-top">
+      <view class="ck-flame">🔥</view>
+      <view class="ck-title">连续打卡 {{checkin.streak}} 天</view>
+      <view class="ck-status">{{checkin.checkedToday ? '今日已打卡 ✓' : '打开即打卡'}}</view>
+    </view>
+    <view class="ck-week">
+      <view class="ck-day {{item.checked ? 'ck-on' : ''}} {{item.isToday ? 'ck-today' : ''}}" wx:for="{{checkin.week}}" wx:key="index">
+        <view class="ck-dot">{{item.checked ? '✓' : ''}}</view>
+        <view class="ck-label">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="ck-miles">
+      <view class="ck-mile {{item.earned ? 'ck-mile-on' : ''}}" wx:for="{{checkin.milestones}}" wx:key="days">
+        <view class="ck-m-badge">{{item.badge}}</view>
+        <view class="ck-m-days">{{item.days}}天</view>
+      </view>
+      <view class="ck-m-tip">连续打卡有礼 · 累计 {{checkin.total}} 天</view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick">
+    <view class="quick-item" bindtap="goChallenge">
+      <view class="quick-icon qi-1">🎮</view>
+      <view class="quick-label">单词闯关</view>
+      <view class="quick-sub">{{levelsDone}}/{{levelsTotal}} 关</view>
+    </view>
+    <view class="quick-item" bindtap="goVocabTest">
+      <view class="quick-icon qi-5">📊</view>
+      <view class="quick-label">词汇测试</view>
+      <view class="quick-sub">阶段成果</view>
+    </view>
+    <view class="quick-item" bindtap="goFavorites">
+      <view class="quick-icon qi-2">🃏</view>
+      <view class="quick-label">卡片收藏</view>
+      <view class="quick-sub">生词卡片夹</view>
+    </view>
+    <view class="quick-item" bindtap="goVideos">
+      <view class="quick-icon qi-3">📺</view>
+      <view class="quick-label">看动画</view>
+      <view class="quick-sub">边看边学</view>
+    </view>
+    <view class="quick-item" bindtap="goSubscription">
+      <view class="quick-icon qi-4">👑</view>
+      <view class="quick-label">订阅会员</view>
+      <view class="quick-sub">畅享下载</view>
+    </view>
+  </view>
+
+  <!-- 继续学习 -->
+  <block wx:if="{{resume.length}}">
+    <view class="section-title">继续学习</view>
+    <view class="card resume-item" wx:for="{{resume}}" wx:key="index" data-type="{{item.type}}" data-id="{{item.item.id}}" bindtap="onTapResume">
+      <view class="resume-cover" style="background: {{item.item.color}};">{{item.item.emoji}}</view>
+      <view class="resume-info">
+        <view class="resume-title">{{item.item.title}}</view>
+        <view class="resume-pos">{{item.posText}}</view>
+      </view>
+      <view class="resume-arrow">›</view>
+    </view>
+  </block>
+
+  <!-- 推荐绘本 -->
+  <view class="section-title" bindtap="goBooks">推荐绘本<text class="section-more">全部 ›</text></view>
+  <scroll-view scroll-x class="hscroll" enhanced show-scrollbar="{{false}}">
+    <view class="hbook" wx:for="{{books}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapBook">
+      <view class="hbook-cover" style="background: {{item.color}};">
+        <text class="hbook-emoji">{{item.emoji}}</text>
+        <view class="hbook-lock" wx:if="{{!item.free}}">🔒</view>
+      </view>
+      <view class="hbook-title">{{item.title}}</view>
+      <view class="hbook-sub">L{{item.level}}</view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 打卡里程碑奖励弹窗 -->
+<view class="rk-mask" wx:if="{{showReward}}" bindtap="onRewardOk">
+  <view class="rk-card" catchtap="noop">
+    <view class="rk-party">🎉🎉🎉</view>
+    <view class="rk-badge">{{showReward.badge}}</view>
+    <view class="rk-name">达成「{{showReward.name}}」</view>
+    <view class="rk-streak">已连续打卡 {{checkin.streak}} 天</view>
+    <view class="rk-reward">奖励：{{showReward.reward}}</view>
+    <view class="rk-btn" bindtap="onRewardOk">收下啦！继续加油</view>
+  </view>
+</view>

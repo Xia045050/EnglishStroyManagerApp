@@ -1,0 +1,91 @@
+.ad-hero {
+  background: linear-gradient(135deg, #26A69A, #4DD0A5);
+  border-radius: 28rpx;
+  padding: 32rpx 34rpx;
+  color: #fff;
+  box-shadow: 0 12rpx 26rpx rgba(38, 166, 154, 0.3);
+  margin-bottom: 26rpx;
+}
+.ad-name { font-size: 36rpx; font-weight: 800; }
+.ad-sub { font-size: 22rpx; opacity: 0.92; margin-top: 8rpx; }
+
+.ad-set { padding: 8rpx 30rpx; }
+.ad-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 2rpx solid #FAF5F0;
+}
+.ad-row:last-child { border-bottom: none; }
+.ad-label { font-size: 28rpx; color: #6D4C41; }
+.ad-val {
+  font-size: 26rpx;
+  color: #26A69A;
+  background: #E0F2F1;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+.ad-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 26rpx;
+  margin-bottom: 14rpx;
+}
+.ad-cover {
+  width: 88rpx; height: 88rpx;
+  border-radius: 22rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44rpx;
+  flex-shrink: 0;
+}
+.ad-info { flex: 1; margin-left: 20rpx; overflow: hidden; }
+.ad-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ad-dur { font-size: 21rpx; color: #B8A99E; margin-top: 4rpx; }
+.ad-play {
+  width: 64rpx; height: 64rpx;
+  line-height: 60rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #E0F2F1;
+  color: #26A69A;
+  font-size: 26rpx;
+  padding-left: 4rpx;
+  flex-shrink: 0;
+}
+.ad-del {
+  margin-left: 18rpx;
+  width: 48rpx; height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  color: #B8A99E;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+.ad-empty {
+  text-align: center;
+  color: #B8A99E;
+  font-size: 24rpx;
+  padding: 30rpx 0 10rpx;
+}
+.ad-btns {
+  display: flex;
+  margin-top: 30rpx;
+}
+.ad-btn + .ad-btn { margin-left: 22rpx; }
+.ad-btn { flex: 1; text-align: center; padding: 22rpx 0; font-size: 28rpx; }
+.ad-del-album {
+  margin-top: 26rpx;
+  text-align: center;
+  color: #E53935;
+  font-size: 25rpx;
+  padding-bottom: 20rpx;
+}

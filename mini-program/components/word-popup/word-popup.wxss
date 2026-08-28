@@ -1,0 +1,54 @@
+.wp-mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(62, 39, 35, 0.45);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wp-card {
+  width: 560rpx;
+  background: #fff;
+  border-radius: 36rpx;
+  padding: 60rpx 44rpx 44rpx;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.18);
+}
+.wp-close {
+  position: absolute;
+  right: 28rpx; top: 24rpx;
+  width: 52rpx; height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #FFF0E6;
+  color: #FF7043;
+  font-size: 26rpx;
+}
+.wp-emoji { font-size: 56rpx; }
+.wp-en {
+  font-size: 52rpx;
+  font-weight: 800;
+  color: #FF7043;
+  margin-top: 8rpx;
+}
+.wp-ph { font-size: 26rpx; color: #B8A99E; margin-top: 6rpx; }
+.wp-zh { font-size: 34rpx; color: #4E342E; margin-top: 16rpx; font-weight: 600; }
+.wp-btns { display: flex; margin-top: 44rpx; }
+.wp-btn + .wp-btn { margin-left: 20rpx; }
+.wp-btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.wp-btn-speak { background: #E3F5FF; color: #29A3DD; }
+.wp-btn-add {
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  color: #fff;
+  box-shadow: 0 8rpx 18rpx rgba(255, 112, 67, 0.35);
+}

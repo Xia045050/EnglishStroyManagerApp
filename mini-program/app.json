@@ -1,0 +1,80 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/videos/videos",
+    "pages/listening/listening",
+    "pages/books/books",
+    "pages/profile/profile",
+    "pages/video-player/video-player",
+    "pages/audio-player/audio-player",
+    "pages/reader/reader",
+    "pages/challenge/challenge",
+    "pages/challenge-play/challenge-play",
+    "pages/review/review",
+    "pages/favorites/favorites",
+    "pages/subscription/subscription",
+    "pages/admin/admin",
+    "pages/vocab-test/vocab-test",
+    "pages/vocab-test-play/vocab-test-play",
+    "pages/invite/invite",
+    "pages/invite-landing/invite-landing",
+    "pages/albums/albums",
+    "pages/album-detail/album-detail",
+    "pages/rest/rest",
+    "pages/time-ctrl/time-ctrl",
+    "pages/review-plan/review-plan"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF7043",
+    "navigationBarTitleText": "乐鲸英语",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF6EC",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#B8A99E",
+    "selectedColor": "#FF7043",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/videos/videos",
+        "text": "视频",
+        "iconPath": "assets/tab/video.png",
+        "selectedIconPath": "assets/tab/video-active.png"
+      },
+      {
+        "pagePath": "pages/listening/listening",
+        "text": "熏听",
+        "iconPath": "assets/tab/listen.png",
+        "selectedIconPath": "assets/tab/listen-active.png"
+      },
+      {
+        "pagePath": "pages/books/books",
+        "text": "绘本",
+        "iconPath": "assets/tab/book.png",
+        "selectedIconPath": "assets/tab/book-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tab/me.png",
+        "selectedIconPath": "assets/tab/me-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "word-popup": "/components/word-popup/word-popup",
+    "paywall-modal": "/components/paywall-modal/paywall-modal"
+  },
+  "requiredBackgroundModes": ["audio"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

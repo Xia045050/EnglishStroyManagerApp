@@ -1,0 +1,178 @@
+<view class="cp {{gameMode ? 'cp-game' : ''}}">
+  <!-- 进行中 -->
+  <block wx:if="{{!finished}}">
+    <!-- 开口说环节 -->
+    <block wx:if="{{stage === 'speak'}}">
+      <view class="g-top">
+        <view class="g-score" wx:if="{{gameMode}}">⭐ {{score}}</view>
+        <view class="g-round">🎤 开口说 · 大声读出来</view>
+        <view class="g-time">{{speakIdx + 1}}/{{speakWords.length}}</view>
+      </view>
+
+      <view class="sp-card">
+        <view class="sp-emoji">{{speakWord.emoji}}</view>
+        <view class="sp-word">{{speakWord.en}}</view>
+        <view class="sp-ph" wx:if="{{speakWord.ph}}">{{speakWord.ph}}</view>
+        <view class="sp-zh">{{speakWord.zh}}</view>
+        <view class="sp-listen" bindtap="onSpeakDemo">🔊 听示范</view>
+
+        <view class="sp-mic {{recording ? 'sp-mic-on' : ''}}" bindtap="onRecordToggle">
+          {{recording ? '⏹ 说完了' : '🎤 开口读这个词'}}
+        </view>
+
+        <block wx:if="{{speakScored}}">
+          <view class="sp-score">{{speakScore}}<text class="sp-score-unit">分</text></view>
+          <view class="sp-likes">
+            <text class="like {{speakLikes >= 1 ? 'like-on l1' : ''}}">👍</text>
+            <text class="like {{speakLikes >= 2 ? 'like-on l2' : ''}}">👍</text>
+            <text class="like {{speakLikes >= 3 ? 'like-on l3' : ''}}">👍</text>
+          </view>
+          <view class="sp-praise">{{speakPraise}}</view>
+        </block>
+
+        <view class="sp-btns">
+          <view class="sp-btn" bindtap="onSpeakRetry">↻ 再读一次</view>
+          <view class="sp-btn sp-btn-next" bindtap="onSpeakNext">{{speakIdx === speakWords.length - 1 ? '✓ 完成' : '下一个 ›'}}</view>
+        </view>
+        <view class="sp-skip" bindtap="onSpeakSkip">跳过这个词</view>
+      </view>
+    </block>
+
+    <!-- 答题环节 -->
+    <block wx:else>
+    <!-- 游戏模式顶栏：得分 + 赛道 + 倒计时 -->
+    <block wx:if="{{gameMode}}">
+      <view class="g-top">
+        <view class="g-score">⭐ {{score}}</view>
+        <view class="g-round">{{tierLabel}} · {{roundLabel}}</view>
+        <view class="g-time {{timeLeft <= 5 ? 'g-time-low' : ''}}">⏳ {{timeLeft}}s</view>
+      </view>
+      <view class="g-track">
+        <view class="g-line"></view>
+        <view
+          class="g-dot {{item.passed ? 'g-dot-on' : ''}}"
+          wx:for="{{trackDots}}"
+          wx:key="index"
+          style="left: {{item.x}}%;"
+        ></view>
+        <view class="g-mascot {{mascotJump ? 'g-jump' : ''}}" style="left: {{mascotPos}}%;">🦊</view>
+        <view class="g-flag">🏁</view>
+      </view>
+      <view class="g-combo" wx:if="{{combo >= 2}}">🔥 {{combo}} 连击！</view>
+    </block>
+
+    <!-- 学习模式顶栏 -->
+    <block wx:else>
+      <view class="cp-top">
+        <view class="cp-tier" style="color: {{tierColor}}; background: {{tierBg}};">{{tierLabel}}</view>
+        <view class="cp-round">{{roundLabel}}</view>
+        <view class="cp-prog">{{progressText}}</view>
+      </view>
+      <view class="cp-bar">
+        <view class="cp-bar-in" style="width: {{percent}}%;"></view>
+      </view>
+    </block>
+
+    <view class="cp-q">
+      <!-- 看图选词 -->
+      <block wx:if="{{q.type === 'pic2word'}}">
+        <view class="cp-pic">{{q.word.emoji}}</view>
+        <view class="cp-ph">看图片，选单词</view>
+      </block>
+
+      <!-- 看词选义 -->
+      <block wx:if="{{q.type === 'sel'}}">
+        <view class="cp-word" bindtap="onSpeakWord">{{q.word.en}} <text class="cp-speaker">🔊</text></view>
+        <view class="cp-ph">{{q.word.ph}}</view>
+      </block>
+
+      <!-- 听音选词 / 听音选义 -->
+      <block wx:if="{{q.type === 'listen' || q.type === 'listen2zh'}}">
+        <view class="listen-dot" bindtap="onReplay">🔊</view>
+        <view class="listen-tip">{{q.type === 'listen' ? '听发音，选单词' : '听发音，选中文意思'}}</view>
+      </block>
+
+      <!-- 字母拼写 -->
+      <block wx:if="{{q.type === 'spell'}}">
+        <view class="cp-zh">{{q.word.emoji}} {{q.word.zh}}</view>
+        <view class="cp-ph">把它拼出来</view>
+        <view class="built">
+          <view class="built-box" wx:for="{{q.answer}}" wx:for-item="ch" wx:key="index">
+            <text>{{builtArr[index] || ''}}</text>
+          </view>
+        </view>
+        <view class="tiles">
+          <view
+            class="tile {{item.used ? 'tile-used' : ''}}"
+            wx:for="{{q.letters}}"
+            wx:key="index"
+            data-i="{{index}}"
+            bindtap="onTile"
+          >{{item.ch}}</view>
+        </view>
+        <view class="spell-btns">
+          <view class="sp-btn" bindtap="onSpellUndo">⌫ 删除</view>
+          <view class="sp-btn" bindtap="onSpellHint">💡 提示</view>
+        </view>
+      </block>
+
+      <!-- 选择题选项（共用） -->
+      <view class="opts" wx:if="{{q.options}}">
+        <view
+          class="opt {{selected === index ? (feedback === 'ok' ? 'opt-ok' : 'opt-bad') : ''}} {{feedback === 'bad' && index === correctIdx ? 'opt-reveal' : ''}}"
+          wx:for="{{q.options}}"
+          wx:key="index"
+          data-idx="{{index}}"
+          bindtap="onSelect"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 反馈浮层 -->
+    <view class="fb fb-ok" wx:if="{{feedback === 'ok'}}">✅ 太棒了！</view>
+    <view class="fb fb-bad" wx:if="{{feedback === 'bad'}}">❌ 正确答案：{{q.answer}}</view>
+    </block>
+  </block>
+
+  <!-- 结算：复习计划闯关 -->
+  <view class="done" wx:elif="{{planDone}}">
+    <view class="done-title">🎉 复习闯关完成！</view>
+    <view class="done-score" wx:if="{{gameMode}}">⭐ 得分 {{score}} · 最高连击 x{{maxCombo}}</view>
+    <view class="done-speak" wx:if="{{speakTotal > 0}}">🎤 开口环节 · 获得 {{speakTotal}} 个赞</view>
+    <view class="done-sub">掌握情况已同步到复习计划 · 答错 {{wrong}} 次</view>
+    <view class="done-words">
+      <view class="chip {{item.ok ? '' : 'chip-bad'}}" wx:for="{{planResult}}" wx:key="en">
+        <text class="chip-en">{{item.emoji}} {{item.en}}</text>
+        <text class="chip-zh">{{item.ok ? '✓ 已掌握' : '✗ 再复习'}}</text>
+      </view>
+    </view>
+    <view class="done-btns">
+      <view class="btn-ghost done-btn" bindtap="onRetry">再练一遍</view>
+      <view class="btn-primary done-btn" bindtap="goHome">完成今日复习</view>
+    </view>
+  </view>
+
+  <!-- 结算 -->
+  <view class="done" wx:else>
+    <view class="done-title">🎉 闯关成功！</view>
+    <view class="done-stars">
+      <text class="dstar {{stars >= 1 ? 'dstar-on' : ''}}">★</text>
+      <text class="dstar {{stars >= 2 ? 'dstar-on' : ''}}">★</text>
+      <text class="dstar {{stars >= 3 ? 'dstar-on' : ''}}">★</text>
+    </view>
+    <view class="done-score" wx:if="{{gameMode}}">⭐ 得分 {{score}} · 最高连击 x{{maxCombo}}</view>
+    <view class="done-speak" wx:if="{{speakTotal > 0}}">🎤 开口环节 · 获得 {{speakTotal}} 个赞</view>
+    <view class="done-sub">答错 {{wrong}} 次 · 本关单词已加入复习计划</view>
+    <view class="done-words">
+      <view class="chip" wx:for="{{learned}}" wx:key="en">
+        <text class="chip-en">{{item.emoji}} {{item.en}}</text>
+        <text class="chip-zh">{{item.zh}}</text>
+      </view>
+    </view>
+    <view class="done-btns">
+      <view class="btn-ghost done-btn" bindtap="onRetry">再玩一遍</view>
+      <view class="btn-primary done-btn" bindtap="onNextLevel">下一关 ›</view>
+    </view>
+    <view class="done-back" bindtap="onBack">返回关卡列表</view>
+  </view>
+</view>

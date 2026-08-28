@@ -1,0 +1,92 @@
+/* ===== 全局样式：卡通暖色系 ===== */
+page {
+  background: #FFF6EC;
+  color: #4E342E;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 112, 67, 0.08);
+  overflow: hidden;
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  color: #fff;
+  border-radius: 999rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(255, 112, 67, 0.35);
+}
+.btn-primary::after { border: none; }
+.btn-primary.disabled { opacity: 0.5; }
+
+.btn-ghost {
+  background: #fff;
+  color: #FF7043;
+  border: 3rpx solid #FFD3C2;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+.btn-ghost::after { border: none; }
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #FFF0E6;
+  color: #FF7043;
+}
+.tag-blue { background: #E3F5FF; color: #29A3DD; }
+.tag-green { background: #E8F6E9; color: #4CAF50; }
+.tag-gold { background: #FFF6D9; color: #E6A23C; }
+
+/* 区块标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #4E342E;
+  margin: 36rpx 8rpx 20rpx;
+}
+.section-title::before {
+  content: '';
+  width: 10rpx;
+  height: 34rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #FF9A62, #FF7043);
+  margin-right: 14rpx;
+}
+.section-more {
+  margin-left: auto;
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #B8A99E;
+}
+
+/* 通用布局 */
+.page-pad { padding: 24rpx 28rpx 140rpx; }
+.row { display: flex; align-items: center; }
+.spacer { flex: 1; }
+
+/* 角色徽标 */
+.role-badge {
+  font-size: 20rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  color: #fff;
+  background: #FFB300;
+}
+.role-admin { background: #E53935; }
+.role-lifetime { background: #FFB300; }
+.role-monthly { background: #29A3DD; }
+.role-trial { background: #9E9E9E; }

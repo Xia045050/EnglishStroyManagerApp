@@ -1,0 +1,71 @@
+<view class="page-pad">
+  <!-- 顶部 -->
+  <view class="vt-hero">
+    <view class="vt-title">📊 词汇成长</view>
+    <view class="vt-sub">阶段性检验学习成果 · 已学 {{learnedCount}} 个单词</view>
+  </view>
+
+  <!-- 两种测试入口 -->
+  <view class="card vt-entry" bindtap="goStage">
+    <view class="vt-ico vt-ico-blue">🧪</view>
+    <view class="vt-info">
+      <view class="vt-e-title">阶段成果测验</view>
+      <view class="vt-e-sub">检验最近学的单词还记得多少 · 约 2 分钟</view>
+    </view>
+    <view class="vt-go">开测 ›</view>
+  </view>
+
+  <view class="card vt-entry" bindtap="goSize">
+    <view class="vt-ico vt-ico-gold">📏</view>
+    <view class="vt-info">
+      <view class="vt-e-title">词汇量测评</view>
+      <view class="vt-e-sub">分级抽样，估算当前总词汇量 · 约 5 分钟</view>
+    </view>
+    <view class="vt-go">开测 ›</view>
+  </view>
+
+  <!-- 成长曲线 -->
+  <view class="section-title">成长曲线</view>
+  <view class="card vt-chart">
+    <view class="chart-tabs">
+      <view class="ctab {{chartType === 'stage' ? 'ctab-on' : ''}}" data-t="stage" bindtap="onChartTab">掌握率</view>
+      <view class="ctab {{chartType === 'size' ? 'ctab-on' : ''}}" data-t="size" bindtap="onChartTab">词汇量</view>
+    </view>
+
+    <block wx:if="{{chart.bars.length}}">
+      <view class="chart-latest">
+        <text class="cl-num">{{chart.latestText}}</text>
+        <text class="cl-diff {{chart.hasDiff ? '' : 'cl-dim'}}">{{chart.diffText}}</text>
+      </view>
+      <view class="bars">
+        <view class="bar-col" wx:for="{{chart.bars}}" wx:key="index">
+          <view class="bar-val">{{item.valueText}}</view>
+          <view class="bar" style="height: {{item.h}}%;"></view>
+          <view class="bar-date">{{item.label}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="chart-empty">完成测试后，这里会记录成长足迹 🐾</view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section-title">测试记录</view>
+  <view class="card h-item" wx:for="{{tests}}" wx:key="at">
+    <view class="h-ico">{{typeMeta[item.type].ico}}</view>
+    <view class="h-info">
+      <view class="h-name">{{typeMeta[item.type].label}}</view>
+      <view class="h-date">{{item.date}}</view>
+    </view>
+    <view class="h-score">{{item.type === 'size' ? '≈' : ''}}{{item.score}}{{typeMeta[item.type].unit}}</view>
+  </view>
+  <view class="chart-empty" wx:if="{{!tests.length}}">还没有测试记录，先来测一次吧</view>
+
+  <!-- 空态引导 -->
+  <view class="vt-tip" wx:if="{{!learnedCount}}">
+    <view class="vt-tip-txt">还没有学过单词？先去闯关或读绘本，学完再测更有意义～</view>
+    <view class="vt-tip-btns">
+      <view class="btn-ghost vt-tip-btn" bindtap="goChallenge">🎮 去闯关</view>
+      <view class="btn-ghost vt-tip-btn" bindtap="goBooks">📖 去读绘本</view>
+    </view>
+  </view>
+</view>

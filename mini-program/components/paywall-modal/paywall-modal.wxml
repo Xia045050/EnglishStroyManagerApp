@@ -1,0 +1,14 @@
+<view class="pw-mask" wx:if="{{show}}" bindtap="onClose">
+  <view class="pw-card" catchtap="stop">
+    <view class="pw-crown">👑</view>
+    <view class="pw-title">需要订阅解锁</view>
+    <view class="pw-desc">{{feature}}是会员内容，订阅后即可全部畅享。</view>
+    <view class="pw-benefits">
+      <view class="pw-item">✨ 全部视频 / 熏听 / 绘本无限畅享</view>
+      <view class="pw-item">⬇️ PDF 绘本与音频支持下载</view>
+      <view class="pw-item">🧠 单词闯关全关卡开放</view>
+    </view>
+    <view class="pw-btn" bindtap="onGo">查看订阅方案</view>
+    <view class="pw-skip" bindtap="onClose">暂不需要</view>
+  </view>
+</view>

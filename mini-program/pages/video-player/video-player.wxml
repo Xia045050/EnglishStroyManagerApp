@@ -1,0 +1,47 @@
+<view wx:if="{{video}}">
+  <view class="player-wrap">
+    <video
+      wx:if="{{!locked}}"
+      id="theVideo"
+      class="player"
+      src="{{video.url}}"
+      controls
+      show-center-play-btn
+      enable-progress-gesture
+      initial-time="{{initialTime}}"
+      bindtimeupdate="onTimeUpdate"
+      bindended="onEnded"
+      object-fit="contain"
+    ></video>
+    <view wx:else class="player player-locked" style="background: {{video.color}};">
+      <view class="lock-emoji">🔒</view>
+      <view class="lock-txt">会员专享内容</view>
+    </view>
+  </view>
+
+  <view class="page-pad vpad">
+    <view class="card info">
+      <view class="info-title">{{video.title}}</view>
+      <view class="info-sub">{{video.titleZh}}</view>
+      <view class="info-row">
+        <text class="tag">{{video.category}}</text>
+        <text class="tag tag-green" wx:if="{{video.free}}">免费试看</text>
+        <view class="spacer"></view>
+        <view class="fav-btn {{fav ? 'fav-on' : ''}}" bindtap="onFav">{{fav ? '♥ 已收藏' : '♡ 收藏'}}</view>
+      </view>
+      <view class="btn-primary go-challenge" bindtap="onGoChallenge">🎮 看完了？去闯关巩固单词</view>
+    </view>
+
+    <view class="section-title" wx:if="{{related.length}}">同系列</view>
+    <view class="card r-item" wx:for="{{related}}" wx:key="id" data-id="{{item.id}}" bindtap="onRelated">
+      <view class="r-cover" style="background: {{item.color}};">{{item.emoji}}</view>
+      <view class="r-info">
+        <view class="r-title">{{item.title}}</view>
+        <view class="r-dur">{{item.duration}}</view>
+      </view>
+      <view class="r-lock" wx:if="{{!item.canPlay}}">🔒</view>
+    </view>
+  </view>
+</view>
+
+<paywall-modal show="{{paywallShow}}" feature="该视频" bind:close="onClosePaywall" />

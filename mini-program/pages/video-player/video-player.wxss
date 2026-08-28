@@ -1,0 +1,53 @@
+.player-wrap { background: #000; }
+.player { width: 100%; height: 422rpx; }
+.player-locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+.lock-emoji { font-size: 90rpx; }
+.lock-txt {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  margin-top: 16rpx;
+}
+.vpad { padding-top: 24rpx; }
+.info { padding: 30rpx; }
+.info-title { font-size: 32rpx; font-weight: 800; }
+.info-sub { font-size: 24rpx; color: #8D6E63; margin-top: 6rpx; }
+.info-row { display: flex; align-items: center; margin-top: 18rpx; }
+.info-row .tag { margin-right: 12rpx; }
+.fav-btn {
+  background: #FFF0E6;
+  color: #FF7043;
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+}
+.fav-on { background: #FFE3E0; color: #E53935; }
+.go-challenge { margin-top: 28rpx; text-align: center; padding: 20rpx 0; font-size: 28rpx; }
+
+.r-item { display: flex; align-items: center; padding: 20rpx 26rpx; margin-bottom: 16rpx; }
+.r-cover {
+  width: 90rpx; height: 90rpx;
+  border-radius: 22rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46rpx;
+  flex-shrink: 0;
+}
+.r-info { flex: 1; margin-left: 20rpx; overflow: hidden; }
+.r-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.r-dur { font-size: 22rpx; color: #B8A99E; margin-top: 4rpx; }
+.r-lock { font-size: 32rpx; }

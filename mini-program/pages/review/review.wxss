@@ -1,0 +1,69 @@
+.rv-head { display: flex; align-items: baseline; }
+.rv-count { font-size: 30rpx; font-weight: 700; }
+.rv-total { margin-left: auto; font-size: 22rpx; color: #B8A99E; }
+.rv-bar {
+  height: 14rpx;
+  background: #F5EDE6;
+  border-radius: 999rpx;
+  margin-top: 16rpx;
+  overflow: hidden;
+}
+.rv-bar-in {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9A62, #FF7043);
+  border-radius: 999rpx;
+  transition: width 0.3s;
+}
+
+.fcard {
+  margin-top: 40rpx;
+  background: #fff;
+  border-radius: 36rpx;
+  min-height: 480rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 34rpx rgba(255, 112, 67, 0.12);
+  border: 4rpx solid #FFE3D6;
+  padding: 40rpx;
+}
+.fcard-flip { background: #FFF9F4; }
+.fcard-en { font-size: 72rpx; font-weight: 800; color: #FF7043; }
+.fcard-ph { font-size: 26rpx; color: #B8A99E; margin-top: 14rpx; }
+.fcard-zh { font-size: 46rpx; font-weight: 700; margin-top: 30rpx; }
+.fcard-stage { font-size: 22rpx; color: #29A3DD; margin-top: 24rpx; background: #E3F5FF; padding: 6rpx 20rpx; border-radius: 999rpx; }
+.fcard-tip { font-size: 22rpx; color: #D7CCC8; margin-top: 40rpx; }
+
+.grades {
+  display: flex;
+  margin-top: 44rpx;
+  transition: opacity 0.2s;
+}
+.grade + .grade { margin-left: 22rpx; }
+.grades-hide { opacity: 0.25; pointer-events: none; }
+.grade {
+  flex: 1;
+  text-align: center;
+  padding: 26rpx 0;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #fff;
+}
+.g-forgot { background: linear-gradient(135deg, #E57373, #E53935); }
+.g-fuzzy { background: linear-gradient(135deg, #FFB74D, #FFA000); }
+.g-good { background: linear-gradient(135deg, #81C784, #4CAF50); }
+.rv-hint { text-align: center; font-size: 22rpx; color: #B8A99E; margin-top: 22rpx; }
+
+.rv-done { padding-top: 90rpx; text-align: center; }
+.rv-done-emoji { font-size: 110rpx; }
+.rv-done-title { font-size: 38rpx; font-weight: 800; margin-top: 24rpx; }
+.rv-done-sub { font-size: 24rpx; color: #8D6E63; margin-top: 14rpx; }
+.rv-act { margin: 24rpx auto 0; width: 70%; padding: 20rpx 0; font-size: 28rpx; }
+.rv-remind {
+  margin-top: 60rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #29A3DD;
+}

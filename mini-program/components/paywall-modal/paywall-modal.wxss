@@ -1,0 +1,39 @@
+.pw-mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(62, 39, 35, 0.45);
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pw-card {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 36rpx;
+  padding: 52rpx 44rpx 40rpx;
+  text-align: center;
+}
+.pw-crown { font-size: 88rpx; }
+.pw-title { font-size: 40rpx; font-weight: 800; color: #4E342E; margin-top: 8rpx; }
+.pw-desc { font-size: 26rpx; color: #8D6E63; margin-top: 14rpx; }
+.pw-benefits {
+  margin-top: 30rpx;
+  background: #FFF6EC;
+  border-radius: 24rpx;
+  padding: 26rpx;
+  text-align: left;
+}
+.pw-item { font-size: 26rpx; color: #6D4C41; padding: 8rpx 0; }
+.pw-btn {
+  margin-top: 36rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #FFB300, #FF8F00);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 24rpx rgba(255, 160, 0, 0.35);
+}
+.pw-skip { margin-top: 22rpx; font-size: 26rpx; color: #B8A99E; }

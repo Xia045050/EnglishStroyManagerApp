@@ -1,0 +1,155 @@
+.vt {
+  padding: 30rpx 34rpx calc(30rpx + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.vt-top { display: flex; align-items: center; }
+.vt-exit {
+  width: 56rpx; height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #F5EDE6;
+  color: #8D6E63;
+  font-size: 26rpx;
+}
+.vt-name { flex: 1; text-align: center; font-size: 30rpx; font-weight: 700; }
+.vt-lv {
+  width: 64rpx;
+  text-align: center;
+  background: #F3EEFB;
+  color: #7E57C2;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  padding: 6rpx 0;
+}
+.vt-prog { text-align: center; font-size: 22rpx; color: #B8A99E; margin-top: 20rpx; }
+.vt-bar {
+  height: 12rpx;
+  background: #F5EDE6;
+  border-radius: 999rpx;
+  margin-top: 12rpx;
+  overflow: hidden;
+}
+.vt-bar-in {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #B39DDB, #7E57C2);
+  transition: width 0.3s;
+}
+
+/* 题目 */
+.vt-q { margin-top: 50rpx; text-align: center; }
+.vt-word { font-size: 60rpx; font-weight: 800; color: #7E57C2; }
+.vt-speaker { font-size: 36rpx; }
+.vt-ph { font-size: 24rpx; color: #B8A99E; margin-top: 10rpx; }
+.vt-dot {
+  width: 200rpx; height: 200rpx;
+  line-height: 200rpx;
+  margin: 20rpx auto 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #B39DDB, #7E57C2);
+  color: #fff;
+  font-size: 90rpx;
+  box-shadow: 0 14rpx 30rpx rgba(126, 87, 194, 0.35);
+}
+.vt-tip { font-size: 26rpx; color: #8D6E63; margin-top: 24rpx; }
+
+.vt-opts {
+  margin-top: 46rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.vt-opt {
+  width: 48.5%;
+  box-sizing: border-box;
+  margin-bottom: 22rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 34rpx 0;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 16rpx rgba(126, 87, 194, 0.08);
+  border: 3rpx solid transparent;
+}
+.vt-ok { background: #E8F6E9; border-color: #4CAF50; color: #2E7D32; }
+.vt-bad { background: #FFEBEE; border-color: #E53935; color: #C62828; animation: vtshake 0.35s; }
+.vt-reveal { border-color: #4CAF50; color: #2E7D32; }
+@keyframes vtshake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10rpx); }
+  75% { transform: translateX(10rpx); }
+}
+
+.vt-fb {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 120rpx;
+  padding: 18rpx 44rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  z-index: 50;
+}
+.vt-fb-ok { background: #E8F6E9; color: #2E7D32; }
+.vt-fb-bad { background: #FFEBEE; color: #C62828; }
+
+/* 报告 */
+.vt-report { padding-top: 80rpx; text-align: center; }
+.vt-r-title { font-size: 40rpx; font-weight: 800; }
+.vt-r-big {
+  font-size: 110rpx;
+  font-weight: 800;
+  color: #7E57C2;
+  margin-top: 30rpx;
+  line-height: 1.2;
+}
+.vt-r-unit { font-size: 40rpx; color: #9575CD; font-weight: 700; }
+.vt-r-sub { font-size: 26rpx; color: #8D6E63; margin-top: 14rpx; }
+.vt-r-comment {
+  display: inline-block;
+  margin-top: 24rpx;
+  background: #F3EEFB;
+  color: #7E57C2;
+  font-size: 26rpx;
+  font-weight: 600;
+  padding: 14rpx 36rpx;
+  border-radius: 999rpx;
+}
+.vt-r-diff { font-size: 26rpx; color: #4CAF50; font-weight: 700; margin-top: 20rpx; }
+.vt-r-sec { font-size: 28rpx; font-weight: 700; margin-top: 50rpx; color: #4E342E; }
+.vt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14rpx;
+}
+.vt-chip { margin: 8rpx; }
+.vt-chip {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 12rpx 20rpx;
+}
+.vt-chip-en { font-size: 26rpx; font-weight: 700; color: #7E57C2; margin-right: 10rpx; }
+.vt-chip-zh { font-size: 22rpx; color: #8D6E63; }
+.vt-act {
+  margin: 36rpx auto 0;
+  width: 70%;
+  background: #E8F6E9;
+  color: #2E7D32;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  padding: 20rpx 0;
+}
+.vt-act-done { opacity: 0.6; }
+.vt-r-btns {
+  display: flex;
+  margin-top: 50rpx;
+  padding: 0 50rpx;
+}
+.vt-r-btn + .vt-r-btn { margin-left: 26rpx; }
+.vt-r-btn { flex: 1; text-align: center; padding: 22rpx 0; font-size: 28rpx; }

@@ -1,0 +1,73 @@
+<view class="page-pad">
+  <!-- 顶部 -->
+  <view class="rp-hero">
+    <view class="rp-title">🧠 今日复习计划</view>
+    <view class="rp-sub">根据艾宾浩斯曲线，这些单词最需要复习 · 共 {{words.length}} 个</view>
+  </view>
+
+  <!-- 待复习单词 -->
+  <view class="card rp-words">
+    <view class="rp-w-chip" wx:for="{{words}}" wx:key="en">
+      <text class="rp-w-emoji">{{item.emoji}}</text>
+      <text class="rp-w-en">{{item.en}}</text>
+      <text class="rp-w-zh">{{item.zh}}</text>
+    </view>
+  </view>
+
+  <!-- 已完成状态 -->
+  <block wx:if="{{quizzed}}">
+    <view class="card rp-finish">
+      <view class="rp-f-emoji">🎉</view>
+      <view class="rp-f-title">今日复习已完成！</view>
+      <view class="rp-f-sub">这些单词已按掌握情况更新复习计划</view>
+      <view class="btn-primary rp-f-btn" bindtap="goHome">返回首页</view>
+    </view>
+  </block>
+
+  <!-- 选择学习路径 -->
+  <block wx:else>
+    <view class="section-title">选择一种方式复习</view>
+    <view class="rp-paths">
+      <view class="card rp-path {{path === 'video' ? 'rp-path-on' : ''}}" data-p="video" bindtap="onPickPath">
+        <view class="rp-p-emoji">📺</view>
+        <view class="rp-p-name">看视频学</view>
+        <view class="rp-p-sub">3 个相关动画</view>
+      </view>
+      <view class="card rp-path {{path === 'book' ? 'rp-path-on' : ''}}" data-p="book" bindtap="onPickPath">
+        <view class="rp-p-emoji">📖</view>
+        <view class="rp-p-name">读绘本学</view>
+        <view class="rp-p-sub">3 本对应绘本</view>
+      </view>
+    </view>
+
+    <!-- 所选路径的内容列表 -->
+    <view class="card rp-list" wx:if="{{path}}">
+      <view class="rp-l-title">{{path === 'video' ? '📺 看完这 3 个视频' : '📖 读完这 3 本绘本'}}（{{pathDone}}/3）</view>
+      <view
+        class="rp-item"
+        wx:for="{{path === 'video' ? videos : books}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="{{path === 'video' ? 'openVideo' : 'openBook'}}"
+      >
+        <view class="rp-i-cover" style="background: {{item.color}};">{{item.emoji}}</view>
+        <view class="rp-i-info">
+          <view class="rp-i-title">{{item.title}}</view>
+          <view class="rp-i-sub">{{item.titleZh}}</view>
+        </view>
+        <view class="rp-i-state {{item.done ? 'rp-i-done' : ''}}">{{item.done ? '✓ 已完成' : '去学习 ›'}}</view>
+      </view>
+      <view class="rp-l-hint">视频看完 / 绘本读到最后一句会自动打勾</view>
+    </view>
+
+    <!-- 全部看完 → 单词闯关 -->
+    <view class="card rp-quiz" wx:if="{{path && pathDone >= 3}}">
+      <view class="rp-q-emoji">🎮</view>
+      <view class="rp-q-title">内容看完啦！</view>
+      <view class="rp-q-sub">用刚才的 {{words.length}} 个单词来一场闯关吧</view>
+      <view class="btn-primary rp-q-btn" bindtap="goQuiz">开始单词闯关</view>
+    </view>
+
+    <view class="rp-flash" bindtap="goFlashcards">不想看内容？直接翻卡复习 ›</view>
+  </block>
+</view>

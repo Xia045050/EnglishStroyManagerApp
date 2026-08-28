@@ -1,0 +1,96 @@
+.hero {
+  background: linear-gradient(135deg, #4FC3F7, #29A3DD);
+  border-radius: 28rpx;
+  padding: 30rpx 34rpx;
+  color: #fff;
+  box-shadow: 0 12rpx 26rpx rgba(41, 163, 221, 0.3);
+  margin-bottom: 26rpx;
+}
+.hero-title { font-size: 34rpx; font-weight: 800; }
+.hero-sub { font-size: 22rpx; opacity: 0.9; margin-top: 8rpx; }
+
+/* 我的专辑入口 */
+.alb-entry {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  margin-bottom: 26rpx;
+}
+.alb-ico { font-size: 42rpx; margin-right: 18rpx; }
+.alb-info { flex: 1; }
+.alb-title { font-size: 28rpx; font-weight: 700; color: #26A69A; }
+.alb-sub { font-size: 21rpx; color: #B8A99E; margin-top: 4rpx; }
+.alb-arrow { color: #D7CCC8; font-size: 36rpx; }
+
+.tabs { white-space: nowrap; margin-bottom: 24rpx; }
+.tab {
+  display: inline-block;
+  padding: 12rpx 32rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  color: #8D6E63;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.tab-on {
+  background: linear-gradient(135deg, #4FC3F7, #29A3DD);
+  color: #fff;
+  box-shadow: 0 6rpx 16rpx rgba(41, 163, 221, 0.3);
+}
+
+.alist { display: flex; flex-direction: column; }
+.alist .acard { margin-bottom: 20rpx; }
+.acard { display: flex; align-items: center; padding: 24rpx; }
+.acover {
+  position: relative;
+  width: 110rpx; height: 110rpx;
+  border-radius: 26rpx;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.aemoji { font-size: 56rpx; }
+.awave {
+  position: absolute;
+  bottom: 8rpx;
+  display: flex;
+  align-items: flex-end;
+  height: 22rpx;
+}
+.awave .bar { margin-right: 5rpx; }
+.bar {
+  width: 6rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 4rpx;
+}
+.b1 { animation: wave 0.8s ease-in-out infinite; }
+.b2 { animation: wave 0.8s ease-in-out 0.2s infinite; height: 14rpx; }
+.b3 { animation: wave 0.8s ease-in-out 0.4s infinite; }
+@keyframes wave {
+  0%, 100% { height: 8rpx; }
+  50% { height: 22rpx; }
+}
+.ainfo { flex: 1; margin-left: 22rpx; overflow: hidden; }
+.atitle { font-size: 28rpx; font-weight: 600; }
+.arow { margin-top: 12rpx; display: flex; }
+.arow .tag { margin-right: 12rpx; }
+.aplay {
+  width: 72rpx; height: 72rpx;
+  line-height: 68rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #FFF0E6;
+  color: #FF7043;
+  font-size: 28rpx;
+  padding-left: 4rpx;
+  flex-shrink: 0;
+}
+.alock {
+  width: 72rpx; height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #F5F0EC;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}

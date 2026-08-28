@@ -1,0 +1,144 @@
+.rp-hero {
+  background: linear-gradient(135deg, #FF9A62, #FF7043);
+  border-radius: 28rpx;
+  padding: 32rpx 34rpx;
+  color: #fff;
+  box-shadow: 0 12rpx 26rpx rgba(255, 112, 67, 0.3);
+  margin-bottom: 26rpx;
+}
+.rp-title { font-size: 34rpx; font-weight: 800; }
+.rp-sub { font-size: 22rpx; opacity: 0.92; margin-top: 8rpx; }
+
+/* 待复习单词 */
+.rp-words {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 22rpx 22rpx 12rpx;
+}
+.rp-w-chip {
+  display: flex;
+  align-items: center;
+  background: #FFF0E6;
+  border-radius: 999rpx;
+  padding: 10rpx 20rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+.rp-w-emoji { font-size: 28rpx; margin-right: 8rpx; }
+.rp-w-en { font-size: 25rpx; font-weight: 700; color: #FF7043; margin-right: 8rpx; }
+.rp-w-zh { font-size: 21rpx; color: #8D6E63; }
+
+/* 路径选择 */
+.rp-paths {
+  display: flex;
+  margin-bottom: 22rpx;
+}
+.rp-path {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0 26rpx;
+  border: 4rpx solid transparent;
+}
+.rp-path + .rp-path { margin-left: 22rpx; }
+.rp-path-on {
+  border-color: #FF7043;
+  background: #FFF9F4;
+}
+.rp-p-emoji { font-size: 60rpx; }
+.rp-p-name { font-size: 29rpx; font-weight: 800; margin-top: 10rpx; }
+.rp-p-sub { font-size: 21rpx; color: #B8A99E; margin-top: 4rpx; }
+
+/* 内容列表 */
+.rp-list { padding: 24rpx 26rpx; }
+.rp-l-title { font-size: 27rpx; font-weight: 700; margin-bottom: 16rpx; }
+.rp-item {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid #FAF5F0;
+}
+.rp-item:last-child { border-bottom: none; }
+.rp-i-cover {
+  width: 84rpx; height: 84rpx;
+  border-radius: 22rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42rpx;
+  flex-shrink: 0;
+}
+.rp-i-info { flex: 1; margin-left: 20rpx; overflow: hidden; }
+.rp-i-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-i-sub {
+  font-size: 21rpx;
+  color: #B8A99E;
+  margin-top: 4rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-i-state {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #FF7043;
+  font-weight: 700;
+  background: #FFF0E6;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+}
+.rp-i-done {
+  color: #4CAF50;
+  background: #E8F6E9;
+}
+.rp-l-hint {
+  font-size: 20rpx;
+  color: #B8A99E;
+  margin-top: 14rpx;
+  text-align: center;
+}
+
+/* 闯关解锁卡 */
+.rp-quiz {
+  margin-top: 22rpx;
+  text-align: center;
+  padding: 34rpx 30rpx;
+  background: linear-gradient(135deg, #E8F6E9, #D7EFD9);
+  border: 3rpx solid #A5D6A7;
+}
+.rp-q-emoji { font-size: 64rpx; }
+.rp-q-title { font-size: 32rpx; font-weight: 800; margin-top: 12rpx; }
+.rp-q-sub { font-size: 23rpx; color: #6D4C41; margin-top: 8rpx; }
+.rp-q-btn {
+  margin-top: 26rpx;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 29rpx;
+}
+
+/* 完成态 */
+.rp-finish {
+  margin-top: 10rpx;
+  text-align: center;
+  padding: 60rpx 30rpx;
+}
+.rp-f-emoji { font-size: 110rpx; }
+.rp-f-title { font-size: 36rpx; font-weight: 800; margin-top: 20rpx; }
+.rp-f-sub { font-size: 24rpx; color: #8D6E63; margin-top: 12rpx; }
+.rp-f-btn {
+  margin: 40rpx auto 0;
+  width: 70%;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 28rpx;
+}
+
+.rp-flash {
+  margin-top: 34rpx;
+  text-align: center;
+  font-size: 25rpx;
+  color: #29A3DD;
+  padding-bottom: 20rpx;
+}

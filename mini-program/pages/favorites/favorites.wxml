@@ -1,0 +1,58 @@
+<view class="page-pad">
+  <view class="ftabs">
+    <view
+      class="ftab {{current === index ? 'ftab-on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-i="{{index}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 视频/绘本/熏听 -->
+  <block wx:if="{{current < 3}}">
+    <view
+      class="card fitem"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onTapItem"
+    >
+      <view class="fcover" style="background: {{item.color}};">{{item.emoji}}</view>
+      <view class="finfo">
+        <view class="ftitle">{{item.title}}</view>
+        <view class="fsub" wx:if="{{item.titleZh}}">{{item.titleZh}}</view>
+        <view class="fsub" wx:else>{{item.category}}</view>
+      </view>
+      <view class="farrow">›</view>
+    </view>
+
+    <view class="empty" wx:if="{{!list.length}}">
+      <view class="empty-emoji">🧺</view>
+      <view class="empty-txt">还没有收藏内容</view>
+      <view class="empty-btn" bindtap="{{current === 0 ? 'goVideos' : current === 1 ? 'goBooks' : 'goListening'}}">去逛逛 ›</view>
+    </view>
+  </block>
+
+  <!-- 单词卡片夹 -->
+  <block wx:else>
+    <view class="cards">
+      <view class="wcard" wx:for="{{list}}" wx:key="en">
+        <view class="wc-del" data-en="{{item.en}}" catchtap="onRemoveWord">✕</view>
+        <view class="wc-en">{{item.en}}</view>
+        <view class="wc-ph" wx:if="{{item.ph}}">{{item.ph}}</view>
+        <view class="wc-zh">{{item.zh}}</view>
+        <view class="wc-btns">
+          <view class="wc-btn" data-en="{{item.en}}" catchtap="onSpeak">🔊</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!list.length}}">
+      <view class="empty-emoji">🃏</view>
+      <view class="empty-txt">卡片夹还是空的</view>
+      <view class="empty-txt2">在绘本里点击单词，或闯关时自动收集</view>
+      <view class="empty-btn" bindtap="goChallenge">去闯关 ›</view>
+    </view>
+  </block>
+</view>

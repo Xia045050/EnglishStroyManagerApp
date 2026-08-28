@@ -1,0 +1,32 @@
+<view class="ld">
+  <!-- 领取前 -->
+  <block wx:if="{{!done}}">
+    <view class="ld-hero">
+      <view class="ld-inviter">🐣 {{nick}} 邀请你</view>
+      <image class="ld-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+      <view class="ld-title">乐鲸英语</view>
+      <view class="ld-sub">看动画 · 听英语 · 读绘本 · 玩闯关</view>
+      <view class="ld-card">
+        <view class="ld-card-badge">体验卡</view>
+        <view class="ld-card-days">{{cardDays}} 天</view>
+        <view class="ld-card-desc">全部视频 / 熏听 / 绘本 + PDF 音频下载</view>
+      </view>
+    </view>
+    <view class="ld-btn" bindtap="onGet">🎉 领取{{cardDays}}天体验卡并开始</view>
+    <view class="ld-note">打开即打卡，连续打卡还能再得会员体验天数</view>
+  </block>
+
+  <!-- 领取成功 -->
+  <view class="ld-done" wx:else>
+    <view class="ld-done-emoji">🎉</view>
+    <view class="ld-done-title">体验卡已到账！</view>
+    <view class="ld-done-sub">{{cardDays}} 天全部内容 + 下载权限已开启</view>
+    <view class="ld-done-feats">
+      <view class="ld-feat">📺 全部卡通视频畅看</view>
+      <view class="ld-feat">🎧 磨耳朵熏听后台播</view>
+      <view class="ld-feat">📖 绘本跟读 + 点词释义</view>
+      <view class="ld-feat">🧠 单词闯关 + 遗忘曲线复习</view>
+    </view>
+    <view class="ld-btn" bindtap="goHome">开始学习 →</view>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+<view class="page-pad" wx:if="{{album}}">
+  <view class="ad-hero">
+    <view class="ad-name">{{album.name}}</view>
+    <view class="ad-sub">{{items.length}} 首 · 设置对本专辑全局生效</view>
+  </view>
+
+  <!-- 专辑设置 -->
+  <view class="card ad-set">
+    <view class="ad-row">
+      <text class="ad-label">🎵 播放倍速</text>
+      <picker mode="selector" range="{{speeds}}" value="{{speedIndex}}" bindchange="onSpeed">
+        <view class="ad-val">{{speeds[speedIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="ad-row">
+      <text class="ad-label">🔁 播放模式</text>
+      <picker mode="selector" range="{{modes}}" range-key="n" value="{{modeIndex}}" bindchange="onMode">
+        <view class="ad-val">{{modes[modeIndex].n}} ▾</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 曲目列表 -->
+  <view class="section-title">专辑曲目（{{items.length}}）</view>
+  <view class="card ad-item" wx:for="{{items}}" wx:key="id">
+    <view class="ad-cover" style="background: {{item.color}};">{{item.emoji}}</view>
+    <view class="ad-info" data-id="{{item.id}}" bindtap="onPlayItem">
+      <view class="ad-title">{{item.title}}</view>
+      <view class="ad-dur">{{item.duration}}</view>
+    </view>
+    <view class="ad-play" data-id="{{item.id}}" catchtap="onPlayItem">▶</view>
+    <view class="ad-del" data-id="{{item.id}}" catchtap="onRemove">✕</view>
+  </view>
+  <view class="ad-empty" wx:if="{{!items.length}}">还没有曲目，去熏听页长按音频加入</view>
+
+  <view class="ad-btns">
+    <view class="btn-ghost ad-btn" bindtap="onGoPick">＋ 去挑音频</view>
+    <view class="btn-primary ad-btn" bindtap="onPlayAll">▶ 播放全部</view>
+  </view>
+  <view class="ad-del-album" bindtap="onDelete">删除这个专辑</view>
+</view>

@@ -1,0 +1,61 @@
+<view class="page-pad">
+  <view class="iv-hero">
+    <view class="iv-title">🎁 邀请有礼</view>
+    <view class="iv-sub">好友得 {{cardDays}} 天体验卡 · 好友充值你得抵用券</view>
+  </view>
+
+  <!-- 玩法说明 -->
+  <view class="card iv-steps">
+    <view class="iv-step"><text class="iv-no">1</text>分享给好友，好友注册即得 {{cardDays}} 天体验卡</view>
+    <view class="iv-step"><text class="iv-no">2</text>好友订阅充值后，你获得抵用券（金额待定）</view>
+    <view class="iv-step"><text class="iv-no">3</text>下次订阅支付时自动抵扣，省一笔！</view>
+  </view>
+
+  <!-- 我的邀请码 -->
+  <view class="card iv-code">
+    <view class="iv-code-label">我的邀请码</view>
+    <view class="iv-code-txt">{{code}}</view>
+    <view class="iv-code-copy" bindtap="onCopy">📋 复制</view>
+  </view>
+
+  <!-- 立即邀请（转发给好友） -->
+  <button open-type="share" class="iv-share">🎁 立即邀请好友</button>
+
+  <!-- 抵用券包 -->
+  <view class="section-title">我的抵用券（{{vouchers.length}}）</view>
+  <view class="card iv-voucher" wx:for="{{vouchers}}" wx:key="id">
+    <view class="ivv-amount">¥{{item.amount}}<text class="ivv-tbd">金额待定</text></view>
+    <view class="ivv-info">
+      <view class="ivv-name">订阅抵用券</view>
+      <view class="ivv-sub">{{item.date}} · 好友「{{item.from}}」充值获得</view>
+    </view>
+    <view class="ivv-status {{item.status === 'used' ? 'ivv-used' : ''}}">
+      {{item.status === 'used' ? '已使用' : '可用'}}
+    </view>
+  </view>
+  <view class="iv-empty" wx:if="{{!vouchers.length}}">还没有抵用券，邀请好友充值即可获得</view>
+
+  <!-- 已邀请好友 -->
+  <view class="section-title">已邀请好友（{{friends.length}}）</view>
+  <view class="card iv-friend" wx:for="{{friends}}" wx:key="id">
+    <view class="ivf-avatar">🐣</view>
+    <view class="ivf-info">
+      <view class="ivf-name">{{item.nick}}</view>
+      <view class="ivf-date">{{item.date}} 加入</view>
+    </view>
+    <view class="ivf-tag">{{item.rewarded ? '已充值 · 已发券' : '已领体验卡'}}</view>
+  </view>
+  <view class="iv-empty" wx:if="{{!friends.length}}">还没有邀请记录，快去分享吧</view>
+
+  <!-- 演示工具（正式版移除） -->
+  <view class="section-title">演示工具（正式版移除）</view>
+  <view class="card iv-demo">
+    <view class="iv-demo-row" bindtap="onSimJoin">
+      <text>模拟好友通过我的邀请注册</text><text class="iv-demo-go">运行 ›</text>
+    </view>
+    <view class="iv-demo-row" bindtap="onSimPay">
+      <text>模拟好友充值（给我发抵用券）</text><text class="iv-demo-go">运行 ›</text>
+    </view>
+    <view class="iv-demo-note">本地演示为同设备模拟；正式版由云端 openid 关联、支付回调自动发券</view>
+  </view>
+</view>

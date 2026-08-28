@@ -1,0 +1,101 @@
+<view class="page-pad" wx:if="{{allowed}}">
+  <view class="atabs">
+    <view class="atab {{tab === 'content' ? 'atab-on' : ''}}" data-tab="content" bindtap="onTab">📋 内容管理</view>
+    <view class="atab {{tab === 'users' ? 'atab-on' : ''}}" data-tab="users" bindtap="onTab">👥 用户权限</view>
+    <view class="atab {{tab === 'notice' ? 'atab-on' : ''}}" data-tab="notice" bindtap="onTab">📢 更新公告</view>
+  </view>
+
+  <!-- 内容管理 -->
+  <block wx:if="{{tab === 'content'}}">
+    <view class="ctype">
+      <view class="ct {{ctype === 'video' ? 'ct-on' : ''}}" data-t="video" bindtap="onCtype">视频</view>
+      <view class="ct {{ctype === 'audio' ? 'ct-on' : ''}}" data-t="audio" bindtap="onCtype">熏听</view>
+    </view>
+
+    <view class="card form">
+      <view class="form-title">上架新{{typeLabels[ctype]}}</view>
+      <input class="inp" placeholder="标题（如 Animal Friends EP3）" value="{{form.title}}" data-field="title" bindinput="onFormInput" />
+      <input class="inp" placeholder="资源地址（mp4/mp3 直链）" value="{{form.url}}" data-field="url" bindinput="onFormInput" />
+      <view class="form-row">
+        <input class="inp inp-s" placeholder="emoji" value="{{form.emoji}}" data-field="emoji" bindinput="onFormInput" />
+        <picker class="inp-s" mode="selector" range="{{categories}}" value="{{catIndex}}" bindchange="onFormCat">
+          <view class="cat-pick">{{categories[catIndex]}} ▾</view>
+        </picker>
+        <view class="free-sw">
+          <text>免费</text>
+          <switch checked="{{form.free}}" bindchange="onFormFree" color="#FF7043" />
+        </view>
+      </view>
+      <view class="free-sw notify-sw">
+        <text>📣 发布并通知订阅用户</text>
+        <switch checked="{{form.notify}}" bindchange="onFormNotify" color="#FFB300" />
+      </view>
+      <view class="btn-primary add-btn" bindtap="onAddContent">＋ 确认上架</view>
+      <view class="form-note">绘本 PDF 请在网站端生成上传，小程序端自动同步（正式版）</view>
+    </view>
+
+    <view class="section-title">已上架（{{contents.length}}）</view>
+    <view class="card a-item" wx:for="{{contents}}" wx:key="id">
+      <view class="a-emoji" style="background: {{item.color}};">{{item.emoji}}</view>
+      <view class="a-info">
+        <view class="a-title">{{item.title}}</view>
+        <view class="a-meta">
+          <text class="tag">{{item.category}}</text>
+          <text class="tag {{item.free ? 'tag-green' : 'tag-gold'}}">{{item.free ? '免费' : '会员'}}</text>
+          <text class="tag" wx:if="{{item.isCustom}}">本机新增</text>
+        </view>
+      </view>
+      <view class="a-del" wx:if="{{item.isCustom}}" data-id="{{item.id}}" catchtap="onDelContent">下架</view>
+    </view>
+  </block>
+
+  <!-- 用户权限 -->
+  <block wx:else>
+    <view class="section-title">用户列表（{{users.length}}）</view>
+    <view class="card a-item" wx:for="{{users}}" wx:key="id">
+      <view class="a-avatar">{{item.avatar}}</view>
+      <view class="a-info">
+        <view class="a-title">{{item.nickname}} <text class="tag" wx:if="{{item.isMe}}">我</text></view>
+        <view class="a-sub">
+          {{item.roleLabel}}
+          <text wx:if="{{item.role === 'trial' && item.trialEnd}}"> · 至 {{item.trialEnd}}</text>
+          <text wx:if="{{item.role === 'monthly' && item.subscribeEnd}}"> · 至 {{item.subscribeEnd}}</text>
+        </view>
+      </view>
+      <picker data-idx="{{index}}" mode="selector" range="{{roleLabels}}" bindchange="onUserRole">
+        <view class="role-pick">改权限 ▾</view>
+      </picker>
+    </view>
+    <view class="form-note" style="text-align:center;">正式版：用户角色由支付回调 / 管理员操作写入云数据库</view>
+  </block>
+
+  <!-- 更新公告 -->
+  <block wx:if="{{tab === 'notice'}}">
+    <view class="card form">
+      <view class="form-title">📢 发布更新公告</view>
+      <input class="inp" placeholder="公告标题（如 v1.1 上新公告）" value="{{nTitle}}" data-field="nTitle" bindinput="onNoticeInput" />
+      <textarea class="nta" placeholder="公告内容，用户点击首页提示后查看全文" value="{{nContent}}" data-field="nContent" bindinput="onNoticeInput" maxlength="500"></textarea>
+      <view class="btn-primary add-btn" bindtap="onPublishNotice">发布公告（首页提示）</view>
+    </view>
+
+    <view class="section-title">历史公告（{{notices.length}}）</view>
+    <view class="card a-item" wx:for="{{notices}}" wx:key="id">
+      <view class="a-emoji" style="background: #E3F5FF;">📢</view>
+      <view class="a-info">
+        <view class="a-title">{{item.title}}</view>
+        <view class="a-sub a-sub-clamp">{{item.date}} · {{item.content}}</view>
+      </view>
+      <view class="a-del" data-id="{{item.id}}" catchtap="onDelNotice">删除</view>
+    </view>
+    <view class="form-note" style="text-align:center;">用户看过一次或点关闭后不再提示</view>
+  </block>
+</view>
+
+<view class="page-pad" wx:else>
+  <view class="no-auth">
+    <view class="na-emoji">🚫</view>
+    <view class="na-txt">仅管理员可访问</view>
+    <view class="na-sub">可在「我的 → 演示工具」切换为管理员体验</view>
+    <view class="btn-ghost na-btn" bindtap="goBack">返回</view>
+  </view>
+</view>
