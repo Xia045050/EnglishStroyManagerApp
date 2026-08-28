@@ -25,12 +25,12 @@ Page({
     if (this.data.verified) this.load();
   },
 
-  // 进入设置需家长验证（随机加法），防止孩子自行修改
+  // 进入设置需家长验证（繁体字乘法），防止孩子自行修改
   verify() {
     const q = service.makeVerifyQuestion();
     wx.showModal({
-      title: '家长验证',
-      content: '请回答：' + q.text,
+      title: '家長驗證',
+      content: q.text,
       editable: true,
       placeholderText: '输入答案',
       success: (res) => {

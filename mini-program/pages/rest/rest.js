@@ -31,10 +31,10 @@ Page({
   onParentExtend() {
     const q = service.makeVerifyQuestion();
     wx.showModal({
-      title: '家长验证',
-      content: '请回答：' + q.text,
+      title: '家長驗證',
+      content: q.text,
       editable: true,
-      placeholderText: '输入答案',
+      placeholderText: '輸入答案',
       success: (res) => {
         if (!res.confirm) return;
         if (Number(res.content) !== q.answer) {

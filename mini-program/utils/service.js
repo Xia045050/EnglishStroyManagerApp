@@ -757,11 +757,28 @@ function checkTimeCtrl() {
   return { status: 'ok', eyes: eyes, sessionMinutes: sm, used: Math.round(used), dailyLimit: dailyLimit };
 }
 
-// 家长验证：随机两位数加法
+// 家长验证：繁体大写数字的乘法题（孩子不易读懂、也不易心算）
+function numToTradCn(n) {
+  const D = ['零', '壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖'];
+  if (n < 10) return D[n];
+  if (n < 20) return '拾' + (n % 10 ? D[n % 10] : '');
+  if (n < 100) {
+    const t = Math.floor(n / 10);
+    const o = n % 10;
+    return D[t] + '拾' + (o ? D[o] : '');
+  }
+  const h = Math.floor(n / 100);
+  const r = n % 100;
+  return D[h] + '佰' + (r === 0 ? '' : (r < 10 ? '零' + D[r] : numToTradCn(r)));
+}
+
 function makeVerifyQuestion() {
-  const a = 10 + Math.floor(Math.random() * 80);
-  const b = 10 + Math.floor(Math.random() * 80);
-  return { text: a + ' + ' + b + ' = ?', answer: a + b };
+  const a = 12 + Math.floor(Math.random() * 18); // 12 ~ 29
+  const b = 3 + Math.floor(Math.random() * 7);   // 3 ~ 9
+  return {
+    text: '請計算：' + numToTradCn(a) + ' 乘 ' + numToTradCn(b) + ' = ?',
+    answer: a * b
+  };
 }
 
 // ---------- 复习计划（艾宾浩斯 → 相关内容 → 单词闯关） ----------
